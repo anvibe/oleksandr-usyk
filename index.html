@@ -320,7 +320,7 @@ html.intro-on body{overflow:hidden}
   
   <canvas id="introCv" width="1280" height="656" aria-label="Two boxing gloves punch into each other in a burst of chalk dust"></canvas><canvas id="introGL" width="1280" height="656" aria-hidden="true"></canvas><div class="flashI"></div><div class="load"><i></i></div><div class="ibox"><h2 class="itl" aria-label="The last dance"><span class="it-t">THE LAST <em>DANCE</em></span></h2><div class="enter"><button type="button" class="go snd">Enter with sound</button><button type="button" class="go quiet">Enter in silence</button></div></div>
   
-  <div class="iedge"><div class="layer far" data-s="far:hills"></div><div class="iwfill"><div class="rcwrap"><div class="layer far rcband" data-s="far:hills"></div></div><div class="rcard" aria-hidden="true"><span class="rc-k">Seconds out</span><span class="rc-t"><b>Round</b> <em>One</em></span><span class="rc-r"><i></i><span>Simferopol · 1987</span><i></i></span></div></div><div class="layer far iwout" data-s="far:hills"></div></div>
+  <div class="iedge"><div class="layer far" data-s="far:hills"></div><div class="iwfill"><div class="rcwrap"><div class="layer far rcband" data-s="far:hills"></div></div><div class="rcard" aria-hidden="true"><span class="rc-k">Seconds out</span><span class="rc-t"><b>Round</b> <em>One</em></span><span class="rc-r"><i></i><span>Simferopol · 1987</span><i></i></span></div></div></div>
 </div>
 
 <style>
@@ -717,7 +717,8 @@ else{
           .to([rc.k,rc.rw],{opacity:0,duration:.35},'+=.55')
           .to(rc.t,{yPercent:-30,opacity:0,duration:.5,ease:'power2.in'},'<')
           .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'<.2')
-          .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:.85,ease:'power3.out'},'<.1')};
+          .to(rc.band,{opacity:.0,duration:.9,ease:'power1.inOut'},'<.25')
+          .to(edge,{opacity:0,duration:.9,ease:'power2.inOut'},'<')};
       const draw=k=>{const im=imgs[k];if(!im||!im.naturalWidth)return;const W=cv.width=cv.clientWidth*Math.min(devicePixelRatio||1,1.5),H=cv.height=cv.clientHeight*Math.min(devicePixelRatio||1,1.5);
         const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
       const play=()=>{if(started)return;started=true;gsap.to('#intro .load',{opacity:0,duration:.3});gsap.to(cv,{opacity:1,duration:.35});
@@ -956,9 +957,9 @@ window.__FIN_N=76;
 /* scroll hint: once the hero has landed, the paper below lifts and tilts a little, as if about to be turned; stops at the first scroll */
 {const H=document.querySelector('.hero');const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  if(H&&window.gsap&&!reduce){const st={n:0,t:0},apply=()=>{H.style.setProperty('--nudge',st.n+'px');H.style.setProperty('--tilt',st.t+'deg')};
-  const tl=gsap.timeline({paused:true,repeat:-1,repeatDelay:1.8,onUpdate:apply})
-   .to(st,{n:-26,t:-1.1,duration:.75,ease:'power2.out',onUpdate:apply})
-   .to(st,{n:0,t:0,duration:1.1,ease:'elastic.out(1,.55)',onUpdate:apply});
+  const tl=gsap.timeline({paused:true,repeat:-1,repeatDelay:3.2,onUpdate:apply})
+   .to(st,{n:-10,t:-.35,duration:1.4,ease:'sine.inOut',onUpdate:apply})
+   .to(st,{n:0,t:0,duration:1.6,ease:'sine.inOut',onUpdate:apply});
   let begun=false;const begin=()=>{if(begun)return;begun=true;gsap.delayedCall(1.6,()=>{if(scrollY<20)tl.play()})};
   const stop=()=>{if(scrollY<20)return;tl.pause();gsap.to(st,{n:0,t:0,duration:.4,ease:'power2.out',onUpdate:apply});removeEventListener('scroll',stop)};
   addEventListener('scroll',stop,{passive:true});
