@@ -302,6 +302,17 @@ body .fin-t em.s{margin-top:.2em}
 
 @media (max-width:900px){body .fin-lines{left:6vw;right:6vw;max-width:none}body .fin-lines p:not(.g),body .fin-lines p.g:not(.x){white-space:normal;font-size:clamp(20px,4.2vw,30px)}}
 @media (max-width:600px){body .fin-lines{bottom:14vh}body .fin-lines p:not(.g),body .fin-lines p.g:not(.x){font-size:6.4vw;line-height:1.08}}
+
+.glv{position:relative;height:230vh;background:#121110}
+.glv-st{position:sticky;top:0;height:100vh;overflow:hidden}
+.glv-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.glv-st::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 45%,transparent 40%,rgba(10,9,8,.7))}
+.glv-copy{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,22px);text-align:center;pointer-events:none;opacity:0}
+.glv-k{font:800 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b9ad97}
+body .glv-t{margin:0;font:900 calc(clamp(56px,12.6vw,260px)*.7)/.86 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;color:#efe4cf;text-shadow:0 10px 60px rgba(0,0,0,.6);white-space:nowrap}
+body .glv-t em{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;text-transform:uppercase;color:#f2c230;font-size:1.12em;letter-spacing:-.03em}
+body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto;height:11vh;opacity:1;z-index:3}
+@media(max-width:600px){body .glv-t{font-size:16vw;white-space:normal}}
 </style>
 </head>
 <body>
@@ -514,6 +525,13 @@ section:has(.p2) .n1{bottom:auto!important;top:47vh;width:min(330px,25vw)}
   <canvas id="finCv" width="1280" height="720" role="img" aria-label="A heavyweight boxer seen from behind in a spotlit ring raises both gloves as confetti falls"></canvas>
   <div class="fin-lines" aria-live="off"><p>The belts will <em>Change</em> hands.</p><p>The records may be <em>Broken.</em></p><p class="g">But some fighters become <em>More than champions.</em></p></div>
   <div class="fin-copy"><h2 class="fin-t">Thank you, <em class="s">Oleksandr.</em></h2></div>
+ </div>
+</section>
+<section class="glv" aria-label="Closing: the gloves part">
+ <div class="glv-st">
+  <canvas class="glv-cv" aria-hidden="true"></canvas>
+  <div class="glv-copy"><span class="glv-k">The final bell</span><h2 class="glv-t">The last <em>Dance</em></h2></div>
+  <div class="layer far glv-edge" data-s="far:hills"></div>
  </div>
 </section>
 <footer class="end" data-name="Epilogue">
@@ -988,6 +1006,28 @@ window.__FIN_N=76;
   addEventListener('pointermove',e=>{if(!b.isConnected)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx/ (r.width/2+R)*R,dy/(r.height/2+R)*R);
    if(d>R){reset();return}const k=1-d/R;b.style.setProperty('--mx',Math.max(-MAX,Math.min(MAX,dx*.16*k+dx*.06))+'px');b.style.setProperty('--my',Math.max(-MAX*.6,Math.min(MAX*.6,dy*.2*k+dy*.06))+'px')},{passive:true});
   b.addEventListener('pointerleave',()=>setTimeout(()=>{if(!b.matches(':hover'))reset()},60));}}
+</script>
+
+<script>
+/* closing: the intro's gloves, played backwards as you scroll, part again; the opening title returns and the bell rings once */
+{const sec=document.querySelector('.glv');if(sec){
+ const cv=sec.querySelector('.glv-cv'),cx=cv.getContext('2d'),copy=sec.querySelector('.glv-copy'),title=sec.querySelector('.glv-t'),
+  N=9,imgs=[],reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let loaded=false,rang=false,last=-1;
+ const load=()=>{if(loaded)return;loaded=true;for(let k=1;k<=N;k++){const im=new Image();im.decoding='async';im.src='frames/in'+(window.__SMALL?'-s':'')+'/'+String(k).padStart(3,'0')+'.webp';im.onload=()=>{last=-1};imgs.push(im)}};
+ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load()},{rootMargin:'150% 0px'}).observe(sec);
+ const ok=im=>im&&im.complete&&im.naturalWidth;
+ const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;last=-1}};
+ const put=(im,a)=>{const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1};
+ const draw=f=>{fit();if(Math.abs(f-last)<.004)return;let i=Math.max(0,Math.min(N-1,Math.floor(f))),t=f-i,j=i;while(j>0&&!ok(imgs[j]))j--;if(!ok(imgs[j]))return;last=f;put(imgs[j],1);if(j===i&&t>.02&&ok(imgs[i+1]))put(imgs[i+1],t)};
+ const cl=v=>Math.max(0,Math.min(1,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ const tick=()=>{const r=sec.getBoundingClientRect(),vh=innerHeight;
+  if(r.bottom>-50&&r.top<vh+50){const p=cl(-r.top/Math.max(1,r.height-vh));
+   const q=reduce?1:ease(cl((p-.08)/.55));draw((N-1)*(1-q));
+   const a=reduce?1:cl((p-.5)/.2);copy.style.opacity=a;title.style.transform='translateY('+((1-a)*30)+'px)';
+   if(q>.97&&!rang){rang=true;const S=window.SND;if(S&&S.on&&S.bell){const ac=S.init&&S.init();if(ac)S.bell(ac.currentTime+.03,.45)}}
+   if(p<.05)rang=false}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick)}}
 </script>
 </body>
 </html>
