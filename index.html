@@ -299,6 +299,9 @@ body .fin-t em.s{margin-top:.2em}
 #intro .go.snd:hover::after{animation-duration:1.4s}
 #intro .go.snd:active{--s:.965;transition:scale .12s ease-out,translate .55s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){#intro .go.snd{transition:none;translate:none}#intro .go.snd:hover{--s:1}}
+
+@media (max-width:900px){body .fin-lines{left:6vw;right:6vw;max-width:none}body .fin-lines p:not(.g),body .fin-lines p.g:not(.x){white-space:normal;font-size:clamp(20px,4.2vw,30px)}}
+@media (max-width:600px){body .fin-lines{bottom:14vh}body .fin-lines p:not(.g),body .fin-lines p.g:not(.x){font-size:6.4vw;line-height:1.08}}
 </style>
 </head>
 <body>
@@ -598,7 +601,7 @@ function lin(c,y0,y1,a,b){const g=c.createLinearGradient(0,y0,0,y1);g.addColorSt
 function ridge(c,w,h,base,amp,fr,col,ph){c.beginPath();c.moveTo(0,h);for(let x=0;x<=w;x+=4){const t=x/w;const y=base+Math.sin(t*fr+ph)*amp*.5+Math.sin(t*fr*2.7+ph*2)*amp*.25+Math.sin(t*fr*6.1+ph)*amp*.08;c.lineTo(x,h*y)}c.lineTo(w,h);c.closePath();c.fillStyle=col;c.fill()}
 function blob(c,x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);c.fillStyle=col;c.fill()}
 const S={
- hills(c,w,h){c.fillStyle=lin(c,0,h,40,90);c.fillRect(0,0,w,h);ridge(c,w,h,.35,.5,5,lin(c,h*.1,h,200,70),1);ridge(c,w,h,.6,.3,7,lin(c,h*.4,h,150,50),3)},
+ hills(c,w,h){const k=Math.min(1,w*.55/h);c.fillStyle=lin(c,0,h,40,90);c.fillRect(0,0,w,h);ridge(c,w,h,.35,.5*k,5,lin(c,h*.1,h,200,70),1);ridge(c,w,h,.6,.3*k,7,lin(c,h*.4,h,150,50),3)},
  sea(c,w,h){ridge(c,w,h,.25,.35,4,lin(c,0,h,220,90),2);c.fillStyle=lin(c,h*.6,h,170,60);c.fillRect(0,h*.72,w,h);for(let i=0;i<40;i++)blob(c,rnd()*w,h*(.75+rnd()*.2),20+rnd()*60,2,G(230))},
  fields(c,w,h){blob(c,w*.72,h*.32,h*.2,h*.2,G(235));ridge(c,w,h,.45,.2,3,lin(c,h*.3,h,160,80),.5);for(let i=0;i<30;i++){c.fillStyle=G(60+i*2);c.fillRect(0,h*(.55+i*.015),w,2)}},
  farm(c,w,h){ridge(c,w,h,.3,.12,2,lin(c,0,h,190,110),4);const x=w*.18,y=h*.34;c.fillStyle=G(240);c.fillRect(x,y,w*.12,h*.18);c.beginPath();c.moveTo(x-10,y);c.lineTo(x+w*.06,y-h*.12);c.lineTo(x+w*.12+10,y);c.fillStyle=G(70);c.fill();c.fillStyle=G(40);c.fillRect(x+w*.04,y+h*.07,w*.025,h*.11);for(let i=0;i<9;i++){const px=w*(.5+i*.055),py=h*(.18+rnd()*.06);blob(c,px,py,w*.02,h*.16,G(70+rnd()*40));c.fillStyle=G(50);c.fillRect(px-2,py+h*.12,4,h*.1)}for(let i=0;i<w;i+=w*.03){c.fillStyle=G(235);c.fillRect(i,h*.55,5,h*.1)}c.fillRect(0,h*.58,w,4)},
