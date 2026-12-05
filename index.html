@@ -730,12 +730,15 @@ else{
           .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'<.2')
           .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:.9,ease:'power3.inOut'},'<.1')
           .to(rc.band,{opacity:0,duration:.35,ease:'power1.in'},'<')};
-      const draw=k=>{const im=imgs[k];if(!im||!im.naturalWidth)return;const W=cv.width=cv.clientWidth*Math.min(devicePixelRatio||1,1.5),H=cv.height=cv.clientHeight*Math.min(devicePixelRatio||1,1.5);
-        const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
+      const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H}};
+      const ok=k=>{const im=imgs[k];return im&&im.complete&&im.naturalWidth};
+      const put=(im,a)=>{const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1};
+      /* fractional frame: blend the two nearest frames so slowed-down motion stays smooth; fall back to the last loaded frame */
+      const draw=f=>{fit();let i=Math.max(0,Math.min(N-1,Math.floor(f))),t=f-i,j=i;while(j>0&&!ok(j))j--;if(!ok(j))return;put(imgs[j],1);if(j===i&&t>.02&&i+1<N&&ok(i+1))put(imgs[i+1],t)};
       const play=()=>{if(started)return;started=true;gsap.to('#intro .load',{opacity:0,duration:.3});gsap.to(cv,{opacity:1,duration:.35});
         const st={f:0};gsap.timeline({onComplete:reveal})
-          .to(st,{f:HIT,duration:T_HIT,ease:'power2.in',onUpdate:()=>draw(Math.round(st.f))})
-          .to(st,{f:N-1,duration:1,ease:'power2.out',onUpdate:()=>draw(Math.round(st.f))})
+          .to(st,{f:HIT,duration:T_HIT,ease:'sine.in',onUpdate:()=>draw(st.f)})
+          .to(st,{f:N-1,duration:1.05,ease:'sine.out',onUpdate:()=>draw(st.f)})
           .to('#intro .flashI',{opacity:1,duration:.05},T_HIT).to('#intro .flashI',{opacity:0,duration:.5,ease:'power2.out'},T_HIT+.05)
           .fromTo(cv,{scale:1},{keyframes:{scale:[1.06,.99,1.02,1]},duration:.45,ease:'power2.out'},T_HIT)
           .fromTo(cv,{x:0},{keyframes:{x:[16,-12,8,-4,0]},duration:.35,ease:'none'},T_HIT)};
@@ -848,7 +851,7 @@ window.__FIN_N=76;
  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const draw=(im,a=1)=>{if(im&&im.complete&&im.naturalWidth){c.globalAlpha=a;c.drawImage(im,0,0,cv.width,cv.height);c.globalAlpha=1}};
  for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===1)draw(im);if(loaded===N&&!red){start=performance.now();requestAnimationFrame(tick)}};im.src='frames/op'+(window.__SMALL?'-s':'')+'/'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}
- const X=16,L=N-X;const tick=now=>{const p=((now-start)/1000*15)%L,f=Math.floor(p);if(f<X&&now-start>L/15*1000){draw(imgs[L+f]);draw(imgs[f],(p)/X)}else draw(imgs[f]);requestAnimationFrame(tick)};}}
+ const X=16,L=N-X;const tick=now=>{const p=((now-start)/1000*15)%L,f=Math.floor(p),t=p-f,n=(f+1)%L;if(f<X&&now-start>L/15*1000){draw(imgs[L+f]);draw(imgs[L+f+1]||imgs[L+f],t);draw(imgs[f],p/X)}else{draw(imgs[f]);draw(imgs[n],t)}requestAnimationFrame(tick)};}}
 </script>
 <script>
 /* WebGL layer: one shared context renders shader effects into the prints, the fight tickets and the fight-page image */
