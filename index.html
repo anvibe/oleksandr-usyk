@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Usyk: The Last Dance</title>
+<meta name="description" content="A boy from Crimea who couldn’t afford football boots put on gloves instead. Oleksandr Usyk’s story in nine rounds: 25–0, two-time undisputed heavyweight champion.">
+<meta name="theme-color" content="#1b1a18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Usyk: The Last Dance">
+<meta property="og:description" content="A boy from Crimea who couldn’t afford football boots put on gloves instead. His story in nine rounds.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -101,6 +111,8 @@ body #intro .iedge .layer{opacity:1}
 .tix .open{display:block;margin-top:10px;font:700 12px Manrope,system-ui,sans-serif;font-stretch:125%;letter-spacing:.08em;text-transform:uppercase;color:#1d4fa8}
 #fight{position:fixed;inset:0;z-index:90;background:#1b1a18;color:var(--ink);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden}
 #fight[hidden]{display:none}
+.fg-esc{margin-left:auto;margin-right:12px;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9ae99;border:1px solid rgba(239,228,207,.3);border-radius:3px;padding:3px 6px}
+@media (hover:none){.fg-esc{display:none}}
 .fg-media{position:relative;overflow:hidden}
 .fg-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.16);will-change:transform}
 .fg-media::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#1b1a18)}
@@ -399,7 +411,7 @@ section:has(.p2) .n1{top:34vh}
    <h2 class="ttl split">Before the <em class="s">Glory</em></h2>
   <div class="note n1"><small>Simferopol → Chernihiv region</small><p>Simferopol, 1987. A sickly, frail boy in a family with very little.</p><p>When the Soviet Union collapsed, they moved north to his mother’s village to get through the hard years. He looked after cattle and, by his own account, was <b>a bit of a hooligan.</b></p></div></div>
   <div class="layer far" data-s="far:fields"></div>
-  <figure class="print"><img src="frames/02-childhood.webp" alt="A small boy leading a horse down a village road at evening" loading="lazy" decoding="async"></figure>
+  <figure class="print"><img src="frames/02-childhood.webp" alt="A small boy leading a cow down a village road at evening" loading="lazy" decoding="async"></figure>
  </div>
 </section>
 
@@ -542,7 +554,7 @@ section:has(.p2) .n1{top:34vh}
 <div id="fight" role="dialog" aria-modal="true" aria-labelledby="fgName" hidden>
   <div class="fg-media"><img id="fgImg" alt=""></div>
   <div class="fg-body">
-    <div class="fg-top"><span id="fgCount"></span><button type="button" class="fg-x" aria-label="Close">×</button></div>
+    <div class="fg-top"><span id="fgCount"></span><span class="fg-esc" aria-hidden="true">Esc</span><button type="button" class="fg-x" aria-label="Close (Esc)">×</button></div>
     <div class="fg-meta" id="fgMeta"></div>
     <h2 id="fgName"></h2>
     <div class="fg-row"><span class="r" id="fgRes"></span><span id="fgMean"></span></div>
@@ -586,6 +598,9 @@ window.SND=(()=>{const S={ac:null,on:false,master:null,mus:null,musBuf:null,lp:n
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>/* local copies if a CDN is blocked */window.Lenis||document.write('<script src="vendor/lenis.min.js"><\/script>');window.gsap||document.write('<script src="vendor/gsap.min.js"><\/script><script src="vendor/ScrollTrigger.min.js"><\/script>');
+/* keyboard and screen readers only reach what is on screen: everything outside `keep` goes inert */
+window.__inert=(on,...keep)=>{for(const el of document.body.children){if(/^(SCRIPT|STYLE|svg)$/i.test(el.tagName)||keep.includes(el))continue;el.inert=on}};</script>
 <script>
 {
 const fights=[["09.11.2013", "Felipe Romero", "TKO 5", "Kyiv", "Pro debut, at cruiserweight", 0, "fights/m01-romero-first-win", "A year after Olympic gold, Usyk turned professional with the Klitschko brothers' K2 Promotions and made his debut at home in Kyiv. Fighting at cruiserweight, he stopped Mexico's Felipe Romero in the fifth round at Kyiv's Palace of Sports. It was the first of what would become an unbeaten record.", "Round 5. The first of many.", 0.45], ["17.09.2016", "Krzysztof Głowacki", "UD 12", "Gdańsk", "First world title, WBO", 0, "fights/m02-glowacki-jab", "In only his tenth professional fight, Usyk travelled to the unbeaten Polish champion's home crowd. His footwork, hand speed and jab cut Głowacki's eye early, and he won a clear unanimous decision to become WBO cruiserweight champion.", "Round 9. The jab took over.", 0.5], ["21.07.2018", "Murat Gassiev", "UD 12", "Moscow", "Undisputed cruiserweight", 0, "fights/m03-gassiev-trophy", "The World Boxing Super Series final, in Moscow, against another unbeaten champion. Usyk controlled it from the start and won 120–108, 119–109 and 119–109, becoming the first cruiserweight to hold all four major belts at once. Gassiev called him the best opponent of his career.", "Moscow. The Ali Trophy.", 0.5], ["10.11.2018", "Tony Bellew", "TKO 8", "Manchester", "Farewell to cruiserweight", 0, "fights/m04-bellew-ropes", "His first defence as undisputed champion, against Liverpool's Tony Bellew in front of his fans at Manchester Arena. Usyk stopped him in the eighth round, and Bellew retired afterwards. It was Usyk's last fight at cruiserweight before he moved up to heavyweight.", "Round 8. Into the ropes.", 0.6], ["31.10.2020", "Derek Chisora", "UD 12", "London", "Heavyweight test passed", 0, "fights/m05-chisora-no-crowd", "Fought behind closed doors during the pandemic. Chisora's plan was to make it rough and keep the pressure on the smaller man. Usyk absorbed it, outboxed him over twelve rounds, and proved he belonged at heavyweight.", "No crowd. Twelve rounds.", 0.5], ["25.09.2021", "Anthony Joshua", "UD 12", "London", "WBA · IBF · WBO champion", 1, "fights/m06-joshua-bell", "In front of a huge crowd at Tottenham's stadium, the man critics called too small out-boxed the heavyweight champion on his home turf. Usyk won a unanimous decision and the WBA, IBF, WBO and IBO titles.", "Round 12. The bell saved him.", 0.35], ["20.08.2022", "Anthony Joshua", "SD 12", "Jeddah", "Won in wartime", 0, "fights/m07-joshua-flag", "Six months after Russia's full-scale invasion, which saw Usyk join a territorial defence unit in Kyiv, he met Joshua again in Saudi Arabia. He won a split decision, also took the vacant Ring Magazine title, and dedicated the victory to Ukraine.", "After the bell. One flag.", 0.5], ["26.08.2023", "Daniel Dubois", "KO 9", "Wrocław", "Defence in Poland", 0, "fights/m08-dubois-rain", "A stadium defence in Poland, scheduled close to Ukraine's Independence Day and filled with Ukrainian supporters. After a contested low blow in the fifth round, Usyk recovered and knocked Dubois out in the ninth.", "Round 9. Counted out in the rain.", 0.35], ["18.05.2024", "Tyson Fury", "SD 12", "Riyadh", "Undisputed heavyweight", 1, "fights/m09-fury-round-nine", "Two unbeaten champions with all four belts on the line. After a dramatic ninth round, Usyk won a split decision to become the first undisputed heavyweight champion of the four-belt era, and undisputed in a second weight class.", "Round 9. Fury on the ropes."], ["21.12.2024", "Tyson Fury", "UD 12", "Riyadh", "Rematch, 116–112 ×3", 0, "fights/m10-fury-knees", "The rematch removed any doubt. Usyk won a unanimous decision, 116–112 on all three scorecards, to remain unbeaten.", "The final bell. On his knees.", 0.45], ["19.07.2025", "Daniel Dubois", "KO 5", "London", "Undisputed again", 1, "fights/m11-dubois-left-hook", "At Wembley, Usyk knocked out Dubois in the fifth round to become undisputed heavyweight champion for the second time. Only Muhammad Ali had become a two-time undisputed heavyweight champion before him.", "Round 5. The left hook.", 0.3], ["23.05.2026", "Rico Verhoeven", "TKO 11", "Giza", "At the Pyramids", 0, "fights/m12-verhoeven-giza", "A WBC title defence against the kickboxing star at the Pyramids of Giza. Verhoeven pressed him with height and reach; Usyk stopped him in the eleventh, a finish that drew debate, and dedicated the win to Ukrainian soldiers. A month later he gave up his belts for one last dance.", "Round 11. The referee waves it off."]];
@@ -712,11 +727,11 @@ else{
       gsap.to(copy.querySelectorAll('.yr,.ttl'),{y:()=>innerWidth<760?-20:-70,ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom 100%',scrub:true}});
     });
     /* intro: real footage of two gloves colliding (65 frames on a canvas), then the paper tears away to the hero */
-    {const I=document.getElementById('intro');if(I){document.documentElement.classList.add('intro-on');I.style.animation='none';if(lenis)lenis.stop();
+    {const I=document.getElementById('intro');if(I){document.documentElement.classList.add('intro-on');I.style.animation='none';window.__inert(true,I,document.querySelector('.top'));if(lenis)lenis.stop();
       const cv=document.getElementById('introCv'),cx=cv.getContext('2d'),N=38,HIT=9,FPS=24,T_HIT=.8,READY_AT=14,imgs=[];window.__HIT_MS=T_HIT*1000;let n=0,finished=false,started=false;
       const bar=I.querySelector('.load i'),edge=I.querySelector('.iedge'),rcq=q=>I.querySelector('.rcard '+q),rc={k:rcq('.rc-k'),t:rcq('.rc-t'),b:rcq('.rc-t b'),e:rcq('.rc-t em'),rw:rcq('.rc-r'),l:I.querySelectorAll('.rcard .rc-r i'),r:rcq('.rc-r span'),band:I.querySelector('.rcwrap')};
       const reveal=()=>{if(finished)return;finished=true;
-        gsap.timeline({onComplete:()=>{document.documentElement.classList.remove('intro-on');I.remove();if(lenis)lenis.start()}})
+        gsap.timeline({onComplete:()=>{document.documentElement.classList.remove('intro-on');I.remove();window.__inert(false);if(lenis)lenis.start()}})
           .call(()=>{if(AC&&window.SND.on){const t=AC.currentTime+.05;window.SND.bell(t);calm(AC,t+.6);window.SND.deferMusic=false;setTimeout(()=>{if(window.SND.on&&!window.SND.src)window.SND.play(0,5)},1400)}else if(window.SND)window.SND.deferMusic=false},null,0)
           .call(()=>{edge.style.animation='none'},null,0)
           .set(rc.k,{opacity:0,y:14}).set(rc.b,{yPercent:105}).set(rc.e,{yPercent:110,opacity:0}).set(rc.l,{scaleX:0}).set(rc.r,{opacity:0}).set(rc.band,{yPercent:100})
@@ -781,7 +796,6 @@ else{
       for(let k=1;k<=N;k++){const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{n++;bar.style.transform='scaleX('+Math.min(1,n/READY_AT)+')';if(n===READY_AT)ready()};im.src='frames/in'+(window.__SMALL?'-s':'')+'/'+String(k).padStart(3,'0')+'.webp';imgs.push(im)}
       gsap.delayedCall(8,()=>{if(n<READY_AT)ready()});
 }}
-    document.querySelectorAll('.num').forEach(n=>gsap.fromTo(n,{yPercent:30,opacity:0},{yPercent:-25,opacity:1,ease:'none',scrollTrigger:{trigger:n.closest('.ch'),start:'top 80%',end:'bottom 20%',scrub:true}}));
     const eh=document.querySelectorAll('.end .c');
     gsap.from(eh,{yPercent:118,rotate:7,duration:1.25,ease:'expo.out',stagger:.025,scrollTrigger:{trigger:'.end',start:'top 70%',toggleActions:'play none none reverse'}});
     gsap.from('.grid>div',{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.grid',start:'top 85%'}});
@@ -824,12 +838,12 @@ window.__FIN_N=76;
  addEventListener('resize',()=>{last=-1});}}
 /* fight pages: a ticket grows into a full-screen page */
 {const fights=window.__fights||[];const F=document.getElementById('fight');if(F){const img=F.querySelector('#fgImg'),$=id=>F.querySelector('#'+id);let cur=-1,lastT=null,busy=false;
- const fill=i=>{const f=fights[i];cur=i;img.src='frames/'+f[6]+'.webp';img.dataset.fx=f[9]!=null?f[9]:.5;img.style.objectPosition=(f[9]!=null?f[9]*100:50)+'% 50%';img.alt='';$('fgMeta').textContent=f[0]+' · '+f[3];$('fgName').textContent=f[1];
+ const fill=i=>{const f=fights[i];cur=i;img.src='frames/'+f[6]+'.webp';img.dataset.fx=f[9]!=null?f[9]:.5;img.style.objectPosition=(f[9]!=null?f[9]*100:50)+'% 50%';img.alt='Against '+f[1]+', '+f[3]+' '+f[0].slice(-4)+(f[8]?'. '+f[8]:'');$('fgMeta').textContent=f[0]+' · '+f[3];$('fgName').textContent=f[1];
    const r=$('fgRes');r.textContent=f[2];r.className='r'+(f[5]?' gold':'');$('fgMean').textContent=f[4];$('fgStory').textContent=f[7];{const st=$('fgStory');if(f[8]){const b=document.createElement('b');b.className='mo';b.textContent=f[8];st.prepend(b)}}$('fgCount').textContent=String(i+1).padStart(2,'0')+' / '+fights.length};
  const rectClip=el=>{const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;return `inset(${Math.max(0,r.top)}px ${Math.max(0,W-r.right)}px ${Math.max(0,H-r.bottom)}px ${Math.max(0,r.left)}px round 4px)`};
  const G=!!window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
  const lenisOf=()=>window.__lenis;
- const open=(i,t)=>{if(busy)return;busy=true;lastT=t;fill(i);F.hidden=false;document.documentElement.classList.add('fg-open');lenisOf()&&lenisOf().stop();
+ const open=(i,t)=>{if(busy)return;busy=true;lastT=t;fill(i);F.hidden=false;window.__inert(true,F);document.documentElement.classList.add('fg-open');lenisOf()&&lenisOf().stop();
    const done=()=>{busy=false;F.querySelector('.fg-x').focus({preventScroll:true})};
    if(!G){F.style.clipPath='none';done();return}
    gsap.timeline({onComplete:done})
@@ -837,7 +851,7 @@ window.__FIN_N=76;
     .fromTo(img,{scale:1.35},{scale:1.16,duration:1.4,ease:'expo.out'},0)
     .fromTo(F.querySelectorAll('.fg-meta,#fgName,.fg-row,#fgStory,.fg-nav'),{y:40,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',stagger:.07},.45)};
  const close=()=>{if(busy||F.hidden)return;busy=true;const t=document.querySelector('.tix[data-i="'+cur+'"]')||lastT;
-   const end=()=>{F.hidden=true;document.documentElement.classList.remove('fg-open');t&&G&&gsap.to(t,{rotationX:0,rotationY:0,z:0,scale:1,duration:1,ease:'elastic.out(1,.6)',overwrite:true});lenisOf()&&lenisOf().start();busy=false;t&&t.focus({preventScroll:true})};
+   const end=()=>{F.hidden=true;window.__inert(false);document.documentElement.classList.remove('fg-open');t&&G&&gsap.to(t,{rotationX:0,rotationY:0,z:0,scale:1,duration:1,ease:'elastic.out(1,.6)',overwrite:true});lenisOf()&&lenisOf().start();busy=false;t&&t.focus({preventScroll:true})};
    if(!G){end();return}
    gsap.timeline({onComplete:end}).to(F.querySelectorAll('.fg-body > *:not(.fg-top)'),{opacity:0,y:-20,duration:.25,stagger:.03}).to(F,{clipPath:rectClip(t),duration:.7,ease:'expo.inOut'},.15)};
  const step=d=>{if(busy)return;const n=(cur+d+fights.length)%fights.length;
@@ -858,7 +872,9 @@ window.__FIN_N=76;
 {const cv=document.getElementById('opener');if(cv){const c=cv.getContext('2d'),N=76,imgs=[];let loaded=0,start=0;
  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const draw=(im,a=1)=>{if(im&&im.complete&&im.naturalWidth){c.globalAlpha=a;c.drawImage(im,0,0,cv.width,cv.height);c.globalAlpha=1}};
- for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===1)draw(im);if(loaded===N&&!red){start=performance.now();if(!running){running=true;requestAnimationFrame(tick)}}};im.src='frames/op'+(window.__SMALL?'-s':'')+'/'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}
+ /* the landscape frames load only once the visitor enters, so the title screen is light */
+ const load=()=>{if(imgs.length)return;for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===1)draw(im);if(loaded===N&&!red){start=performance.now();if(!running){running=true;requestAnimationFrame(tick)}}};im.src='frames/op'+(window.__SMALL?'-s':'')+'/'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}};
+ {const gos=document.querySelectorAll('#intro .go');if(gos.length&&document.getElementById('intro'))gos.forEach(b=>b.addEventListener('click',load,{once:true}));else load()}
  let vis=true,last=-1,running=false;
  new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&loaded===N&&!red&&!running){running=true;requestAnimationFrame(tick)}},{rootMargin:'120px'}).observe(cv);
  const CYCLE=2*(N-1)/15*1.3;
