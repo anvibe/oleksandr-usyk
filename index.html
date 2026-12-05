@@ -293,6 +293,12 @@ body .fin-t em.s{margin-top:.2em}
 @media(prefers-reduced-motion:reduce){.hero .layer.far,.hero .print{translate:none;rotate:none}}
 
 #intro .iedge .iwfill{box-shadow:0 18px 40px rgba(0,0,0,.45)}
+
+#intro .go.snd{scale:var(--s,1);translate:var(--mx,0px) var(--my,0px);transition:scale .6s cubic-bezier(.2,1.5,.35,1),translate .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s,filter .3s}
+#intro .go.snd:hover{--s:1.045;box-shadow:0 16px 44px rgba(242,194,48,.38)}
+#intro .go.snd:hover::after{animation-duration:1.4s}
+#intro .go.snd:active{--s:.965;transition:scale .12s ease-out,translate .55s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){#intro .go.snd{transition:none;translate:none}#intro .go.snd:hover{--s:1}}
 </style>
 </head>
 <body>
@@ -966,6 +972,16 @@ window.__FIN_N=76;
   const stop=()=>{if(scrollY<20)return;tl.pause();gsap.to(st,{n:0,t:0,duration:.4,ease:'power2.out',onUpdate:apply});removeEventListener('scroll',stop)};
   addEventListener('scroll',stop,{passive:true});
   const wait=()=>{if(!document.getElementById('intro')){begin();return}requestAnimationFrame(wait)};wait();}}
+</script>
+
+<script>
+/* Enter with sound: a gentle magnetic pull toward the cursor (fine pointers only) */
+{const b=document.querySelector('#intro .go.snd');
+ if(b&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const R=140,MAX=9;const reset=()=>{b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')};
+  addEventListener('pointermove',e=>{if(!b.isConnected)return;const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx/ (r.width/2+R)*R,dy/(r.height/2+R)*R);
+   if(d>R){reset();return}const k=1-d/R;b.style.setProperty('--mx',Math.max(-MAX,Math.min(MAX,dx*.16*k+dx*.06))+'px');b.style.setProperty('--my',Math.max(-MAX*.6,Math.min(MAX*.6,dy*.2*k+dy*.06))+'px')},{passive:true});
+  b.addEventListener('pointerleave',()=>setTimeout(()=>{if(!b.matches(':hover'))reset()},60));}}
 </script>
 </body>
 </html>
