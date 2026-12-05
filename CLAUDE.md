@@ -1,0 +1,45 @@
+# USYK — The Last Dance
+
+An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine rounds. Its thread: a boy from Crimea who couldn't afford football boots put on boxing gloves instead and became a two-time undisputed heavyweight champion. Designed by NOCODO, with every image, film frame and music track generated in Evom.
+
+## Structure
+- `index.html` contains the whole site: markup, CSS and JS in one file, with no build step. Serve the folder with a static server (`npx serve .`).
+- `frames/` holds the images:
+  - `01-…10-*.webp`: story prints, one per chapter.
+  - `fights/`: images for the fight pages. Files starting `m` are the fight-moment images.
+  - `in/`, `op/`, `fin/`: frame sequences for the intro punch, the Crimea landscape and the closing film, at 1280 px. Folders ending `-s` hold the 720 px versions for phones and data-saver.
+- `audio/score.mp3` is the score; `audio/bell.mp3` is the ring bell.
+- The libraries load from CDNs: GSAP 3.12.5 with ScrollTrigger (cdnjs) and Lenis 1.1.13 (jsdelivr). `window.__lenis` is driven by the GSAP ticker.
+
+## How it works
+- **Video is drawn as frame sequences on canvas**, not with `<video>`, because the claude.ai artifact viewer blocks video. Keep it that way.
+- **Intro sequence:**
+  1. A "THE LAST *DANCE*" title screen with "Enter with sound" and "Enter in silence".
+  2. The gloves punch: 38 frames, about 0.8 s of wind-up before the hit (`T_HIT`), then about 1 s of settle.
+  3. The bell rings and the torn-hills curtain (`.iedge`, `.iwfill`) rises.
+  4. The "Seconds out / ROUND *One* / Simferopol · 1987" card appears, with a hills band (`.rcband`).
+  5. The curtain lifts to show the hero, and `window.__heroTl` plays.
+- **Chapters:** each section (`.ch`) has a sticky `.stage` and torn engraved layers (`.layer.far`). Those layers are drawn in code by `paint()` from their `data-s="far:<scene>"` names. `.print` figures rise with parallax. One `frame()` loop handles the transforms, so don't put GSAP transforms on `.layer` or `.print`. Use the CSS `translate`/`rotate` properties instead, as the hero scroll hint does.
+- **Fight pages:** the fight data is the `fights` array, with fields `[date, opponent, result, city, meaning, goldFlag, imgPath, story, momentCaption?, focusX?]`.
+- **WebGL:** one shared context draws into `.glc` canvases (print bend, ripple, RGB split, ticket paper). It turns off when reduced motion is on.
+- **Sound** is `window.SND` (Web Audio). The score is muted after impact and starts after the bell (`SND.deferMusic`). The intro sound effects (tension, punch, sub, dust, wind and birds) are generated in code.
+
+## Design system (locked)
+- **Fonts:**
+  - Big Shoulders Display 900: titles.
+  - Fraunces italic: the accent word in each title and the captions.
+  - Manrope: body text and labels. Labels are 800 weight, uppercase, .14em tracking.
+- **Palette:** charcoal `#1b1a18`, paper `#efe4cf`, gold `#f2c230`, Ukraine blue `#0057b7` (solid fills) and `#5b9cf2` (text). Chapters with class `ua` use blue accents.
+- **Title alignment:**
+  - The italic `em.s` uses `line-height:.6`, and its word box is nudged by `top:var(--emfix,-.04em)` so the two fonts share a baseline.
+  - Titles use `line-height:1` so the taller italic capitals don't touch the line above.
+  - After any title change, measure baselines; don't judge by eye.
+
+## Rules
+- Never depict Usyk's face or likeness, and don't use real photos or YouTube footage. Images show scenes and anonymous figures seen from behind or in silhouette. Opponents may be shown with accurate skin tone, faces hidden.
+- New imagery comes from Evom's Board: board_plan, then board_generate, which the owner approves and which costs money on Replicate. Space generations about 15 s apart, because Replicate rate-limits.
+- Keep the facts accurate and check them against current reporting:
+  - 25–0 with 16 KOs, and 335–15 as an amateur.
+  - He vacated his titles in June 2026.
+  - The Wilder farewell talks collapsed in autumn 2026, so his final opponent is still unknown.
+- The owner removed these on purpose; don't add them back: a skip-intro button, the outlined chapter numbers, the chapter name in the top bar, and the Sources list.
