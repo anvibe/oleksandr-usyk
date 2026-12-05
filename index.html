@@ -291,6 +291,8 @@ body .fin-t em.s{margin-top:.2em}
 .hero .layer.far,.hero .print{translate:0 var(--nudge,0px)}
 .hero .print{rotate:var(--tilt,0deg)}
 @media(prefers-reduced-motion:reduce){.hero .layer.far,.hero .print{translate:none;rotate:none}}
+
+#intro .iedge .iwfill{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -717,8 +719,8 @@ else{
           .to([rc.k,rc.rw],{opacity:0,duration:.35},'+=.55')
           .to(rc.t,{yPercent:-30,opacity:0,duration:.5,ease:'power2.in'},'<')
           .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'<.2')
-          .to(rc.band,{opacity:.0,duration:.9,ease:'power1.inOut'},'<.25')
-          .to(edge,{opacity:0,duration:.9,ease:'power2.inOut'},'<')};
+          .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:.9,ease:'power3.inOut'},'<.1')
+          .to(rc.band,{opacity:0,duration:.35,ease:'power1.in'},'<')};
       const draw=k=>{const im=imgs[k];if(!im||!im.naturalWidth)return;const W=cv.width=cv.clientWidth*Math.min(devicePixelRatio||1,1.5),H=cv.height=cv.clientHeight*Math.min(devicePixelRatio||1,1.5);
         const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)};
       const play=()=>{if(started)return;started=true;gsap.to('#intro .load',{opacity:0,duration:.3});gsap.to(cv,{opacity:1,duration:.35});
