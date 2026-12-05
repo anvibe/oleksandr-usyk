@@ -23,6 +23,8 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
 - **Closing gloves (`.glv`):** the last section, after the end card, the intro's first 9 punch frames play backwards as you scroll, so the gloves part again. "THE LAST *DANCE*" returns and the bell rings once if sound is on.
 - **Fight pages:** the fight data is the `fights` array, with fields `[date, opponent, result, city, meaning, goldFlag, imgPath, story, momentCaption?, focusX?]`.
 - **WebGL:** one shared context draws into `.glc` canvases (print bend, ripple, RGB split, ticket paper). It turns off when reduced motion is on.
+- **Cloth pictures (desktop, 900 px and up):** each story print is an 18×11 Verlet cloth pinned along its top edge, simulated on the CPU and drawn as a lit mesh (`clothStep`, `clothMesh`, `clothDraw`). Scroll speed makes it billow and its bottom edge lift, the cursor dents it, and a weak spring flattens it again; idle sheets stop simulating. The card turns transparent (`.cloth-on`), the shader draws the torn top edge, and a CSS drop shadow follows the cloth. The ideas come from Codrops' cloth carousel, but none of its code: that demo's domgl engine is proprietary and WebGPU-only.
+- **Ticket lift:** clicking a ticket tips it up by the clicked point, hinged on the opposite edge, before the fight page opens from it. It settles back with an elastic ease on close.
 - **Sound** is `window.SND` (Web Audio). The score is muted after impact and starts after the bell (`SND.deferMusic`). The intro sound effects (tension, punch, sub, dust, wind and birds) are generated in code.
 
 ## Design system (locked)
