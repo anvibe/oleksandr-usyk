@@ -852,12 +852,18 @@ window.__FIN_N=76;
  F.querySelector('.fg-x').addEventListener('click',close);F.querySelector('.fg-prev').addEventListener('click',()=>step(-1));F.querySelector('.fg-next').addEventListener('click',()=>step(1));
  addEventListener('keydown',e=>{if(F.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 }}
-/* opener: a 76-frame sequence drawn on a canvas, looping forward with a dissolve from the last frames into the first */
+/* opener: a 76-frame sequence drawn on a canvas. It "breathes": the camera glides forward, eases to a stop, drifts back and eases again, with neighbouring frames blended, so there is never a cut or a dissolve. Paused while off-screen. */
 {const cv=document.getElementById('opener');if(cv){const c=cv.getContext('2d'),N=76,imgs=[];let loaded=0,start=0;
  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const draw=(im,a=1)=>{if(im&&im.complete&&im.naturalWidth){c.globalAlpha=a;c.drawImage(im,0,0,cv.width,cv.height);c.globalAlpha=1}};
- for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===1)draw(im);if(loaded===N&&!red){start=performance.now();requestAnimationFrame(tick)}};im.src='frames/op'+(window.__SMALL?'-s':'')+'/'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}
- const X=16,L=N-X;const tick=now=>{const p=((now-start)/1000*15)%L,f=Math.floor(p),t=p-f,n=(f+1)%L;if(f<X&&now-start>L/15*1000){draw(imgs[L+f]);draw(imgs[L+f+1]||imgs[L+f],t);draw(imgs[f],p/X)}else{draw(imgs[f]);draw(imgs[n],t)}requestAnimationFrame(tick)};}}
+ for(let i=1;i<=N;i++){const im=new Image();im.decoding='async';im.onload=()=>{loaded++;if(i===1)draw(im);if(loaded===N&&!red){start=performance.now();if(!running){running=true;requestAnimationFrame(tick)}}};im.src='frames/op'+(window.__SMALL?'-s':'')+'/'+String(i).padStart(3,'0')+'.webp';imgs.push(im)}
+ let vis=true,last=-1,running=false;
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&loaded===N&&!red&&!running){running=true;requestAnimationFrame(tick)}},{rootMargin:'120px'}).observe(cv);
+ const CYCLE=2*(N-1)/15*1.3;
+ const tick=now=>{if(!vis){running=false;return}running=true;
+   const ph=((now-start)/1000)/CYCLE*Math.PI*2,pos=(1-Math.cos(ph))/2*(N-1);
+   if(Math.abs(pos-last)>.01){last=pos;const f=Math.floor(pos),t=pos-f;draw(imgs[f]);if(t>.01&&f+1<N)draw(imgs[f+1],t)}
+   requestAnimationFrame(tick)};}}
 </script>
 <script>
 /* WebGL layer: one shared context renders shader effects into the prints, the fight tickets and the fight-page image */
