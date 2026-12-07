@@ -120,7 +120,7 @@ body #intro .iedge .layer{opacity:1}
 .fg-top{position:absolute;top:18px;left:clamp(20px,4vw,64px);right:18px;display:flex;justify-content:space-between;align-items:center;font:600 13px Manrope,system-ui,sans-serif;font-stretch:125%;letter-spacing:.1em;color:var(--mut)}
 .fg-x{width:48px;height:48px;border-radius:50%;border:1.5px solid #4a463f;background:none;color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 .fg-x:hover{background:var(--ink);color:#1b1a18}
-.fg-x:focus-visible,.fg-nav button:focus-visible{outline:2px solid var(--ual);outline-offset:3px}
+.fg-x:focus-visible,.fg-nav button:focus-visible{outline:1.5px solid currentColor;outline-offset:4px;border-radius:999px}
 .fg-meta{font:italic 26px Fraunces,serif;color:var(--mut)}
 #fgName{font:900 clamp(56px,8vw,140px)/.86 Manrope,system-ui,sans-serif;font-stretch:62%;text-transform:uppercase;color:var(--ink)}
 .fg-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:600 15px Manrope,system-ui,sans-serif;color:var(--mut)}
@@ -155,7 +155,7 @@ html.fg-open body{overflow:hidden}
 .snd-btn[aria-pressed=true] i:nth-child(4){animation-delay:-.15s}
 
 
-@keyframes eq{0%,100%{transform:scaleY(.286)}50%{transform:scaleY(1)}}.snd-btn:focus-visible{outline:2px solid var(--ual);outline-offset:3px}
+@keyframes eq{0%,100%{transform:scaleY(.286)}50%{transform:scaleY(1)}}.snd-btn:focus-visible{outline:1.5px solid currentColor;outline-offset:2px;border-radius:999px;padding:0 12px;margin:0 -8px}
 body .copy .yr{margin-bottom:clamp(38px,6vh,64px)}
 /* "scroll to begin" cue */
 .stb{display:flex;align-items:center;gap:12px}
@@ -206,7 +206,7 @@ body .end h2 em.s{font-size:.98em}
 .credit .dot{color:#1d4fa8;font-size:22px}
 .src{border-top:1px solid #c9bc9f;padding:12px 0 4px;margin-bottom:6px}
 .src summary{cursor:pointer;font:800 13px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1b1a18;min-height:44px;display:flex;align-items:center}
-.src summary:focus-visible{outline:2px solid #1d4fa8;outline-offset:3px}
+
 .src ul{margin:6px 0 10px;padding-left:20px;columns:2 320px;column-gap:40px;font-size:14px;line-height:1.5}
 .src li{margin-bottom:6px;break-inside:avoid}
 .src a{color:#1d4fa8;text-underline-offset:3px}
