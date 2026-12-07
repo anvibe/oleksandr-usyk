@@ -319,6 +319,10 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 .yr .rd{display:inline-flex;align-items:baseline;gap:.4em}
 .yr .rn{font:italic 400 2.7em/0 Fraunces,Georgia,serif;letter-spacing:-.02em;text-transform:none;color:var(--ink,#efe4cf);position:relative;top:.04em}
 body .yr:has(.rd){align-items:baseline}
+/* the round sits at the right end of the row, its last letter under the end of SOUND OFF (the button has 4px side padding) */
+.yr .rd{order:2;margin-left:auto;margin-right:4px}
+/* the label row runs the full page width, like the top bar; --cw is the width without the scrollbar */
+body .yr:has(.rd){width:calc(var(--cw,100vw) - 2*max(4vw,16px));max-width:none}
 </style>
 </head>
 <body>
@@ -604,6 +608,7 @@ window.SND=(()=>{const S={ac:null,on:false,master:null,mus:null,musBuf:null,lp:n
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>/* local copies if a CDN is blocked */window.Lenis||document.write('<script src="vendor/lenis.min.js"><\/script>');window.gsap||document.write('<script src="vendor/gsap.min.js"><\/script><script src="vendor/ScrollTrigger.min.js"><\/script>');
 /* keyboard and screen readers only reach what is on screen: everything outside `keep` goes inert */
+{const cw=()=>document.documentElement.style.setProperty('--cw',document.documentElement.clientWidth+'px');cw();addEventListener('resize',cw)}
 window.__inert=(on,...keep)=>{for(const el of document.body.children){if(/^(SCRIPT|STYLE|svg)$/i.test(el.tagName)||keep.includes(el))continue;el.inert=on}};</script>
 <script>
 {
