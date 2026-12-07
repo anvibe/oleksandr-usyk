@@ -46,3 +46,4 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   - He vacated his titles in June 2026.
   - The Wilder farewell talks collapsed in autumn 2026, so his final opponent is still unknown.
 - The owner removed these on purpose; don't add them back: a skip-intro button, the outlined chapter numbers, the chapter name in the top bar, and the Sources list.
+- The impeccable detector (github.com/pbakaus/impeccable, build with `RUSTUP_TOOLCHAIN=stable cargo build --release -p impeccable`, then `impeccable detect index.html`) leaves 6 findings on purpose: Fraunces is the locked accent font, the torn-paper clip-paths on `.note` and `.print`, the punch flash halo, the curtain's engraved hatching, and two full-bleed film sections it reads as cramped. Don't add coloured glow shadows or gradient-clipped text.

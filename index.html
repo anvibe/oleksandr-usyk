@@ -81,7 +81,7 @@ body section:has(.p2) .copy .note{width:min(330px,26vw)}
 
 
 @keyframes edgeDrift{from{translate:0 0}to{translate:-50% 0}}
-@keyframes edgeBreath{0%,100%{scale:1 1}50%{scale:1 1.18}}#intro .go.snd{background:linear-gradient(110deg,#f2c230 0%,#ffe08a 25%,#f2c230 50%,#d9a514 75%,#f2c230 100%);background-size:250% 100%;animation:ctaShine 4.5s ease-in-out infinite;box-shadow:0 10px 30px rgba(242,194,48,.25)}
+@keyframes edgeBreath{0%,100%{scale:1 1}50%{scale:1 1.18}}#intro .go.snd{background:linear-gradient(110deg,#f2c230 0%,#ffe08a 25%,#f2c230 50%,#d9a514 75%,#f2c230 100%);background-size:250% 100%;animation:ctaShine 4.5s ease-in-out infinite;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 
 
 @keyframes ctaShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}#intro .enter{justify-content:center;opacity:0;visibility:hidden;align-items:center;gap:18px}
@@ -159,12 +159,11 @@ html.fg-open body{overflow:hidden}
 body .copy .yr{margin-bottom:clamp(38px,6vh,64px)}
 /* "scroll to begin" cue */
 .stb{display:flex;align-items:center;gap:12px}
-.stb b{background:linear-gradient(90deg,#1b1a18 0%,#1b1a18 40%,#c9940e 50%,#1b1a18 60%,#1b1a18 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:stbShine 3.2s ease-in-out infinite}
+.stb b{color:#1b1a18}
 .stb .arr{position:relative;width:22px;height:30px;border:1.5px solid #1b1a18;border-radius:12px;flex:none}
 .stb .arr i{position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#1d4fa8;animation:stbDot 1.8s cubic-bezier(.6,0,.4,1) infinite}
 
 
-@keyframes stbShine{0%{background-position:100% 0}60%,100%{background-position:0% 0}}
 @keyframes stbDot{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(11px);opacity:1}100%{transform:translateY(13px);opacity:0}}/* WebGL surfaces */
 .glc{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity .4s}
 .glc.on{opacity:1}
@@ -237,7 +236,7 @@ body .fin-lines p{font-size:18px}
 
 @keyframes grainMove{0%{transform:translate(0,0)}17%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-6%,-2%)}67%{transform:translate(5%,4%)}83%{transform:translate(-2%,6%)}100%{transform:translate(0,0)}}@media(prefers-reduced-motion:reduce){.grainfx{animation:none}
 }
-body .bar{background:linear-gradient(90deg,#0057b7 0%,#5b9cf2 22%,#f2c230 50%,#5b9cf2 78%,#0057b7 100%);background-size:200% 100%;animation:barFlow 8s linear infinite;box-shadow:0 0 12px rgba(242,194,48,.35)}
+body .bar{background:linear-gradient(90deg,#0057b7 0%,#5b9cf2 22%,#f2c230 50%,#5b9cf2 78%,#0057b7 100%);background-size:200% 100%;animation:barFlow 8s linear infinite}
 
 
 @keyframes barFlow{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){body .bar{animation:none;background-size:100% 100%}
@@ -286,7 +285,7 @@ body .fin-t em.s{margin-top:.2em}
 }
 #intro .iedge .iwfill{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 #intro .go.snd{scale:var(--s,1);translate:var(--mx,0px) var(--my,0px);transition:scale .6s cubic-bezier(.2,1.5,.35,1),translate .55s cubic-bezier(.2,.8,.2,1),box-shadow .4s,filter .3s}
-#intro .go.snd:hover{filter:brightness(1.06);--s:1.045;box-shadow:0 16px 44px rgba(242,194,48,.38)}
+#intro .go.snd:hover{filter:brightness(1.06);--s:1.045;box-shadow:0 16px 36px rgba(0,0,0,.55)}
 #intro .go.snd:hover::after{animation-duration:1.4s}
 #intro .go.snd:active{--s:.965;transition:scale .12s ease-out,translate .55s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){#intro .go.snd{transition:none;translate:none}
@@ -315,6 +314,7 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 .cloth-on .print .glc.cloth{inset:auto;left:-8%;top:-12%;width:116%;height:124%;filter:drop-shadow(0 22px 28px rgba(0,0,0,.55))}
 
 @media (prefers-reduced-motion:reduce){.stb b,.stb .arr i,.snd-btn[aria-pressed=true] i,#intro .go.snd,#intro .go.snd::after,#intro .iedge{animation:none!important}}
+::selection{background:#f2c230;color:#1b1a18}
 </style>
 </head>
 <body>
@@ -552,7 +552,7 @@ section:has(.p2) .n1{top:34vh}
 <div class="flag"></div>
 
 <div id="fight" role="dialog" aria-modal="true" aria-labelledby="fgName" hidden>
-  <div class="fg-media"><img id="fgImg" alt=""></div>
+  <div class="fg-media"><img id="fgImg" src="frames/fights/m01-romero-first-win.webp" loading="lazy" decoding="async" alt=""></div>
   <div class="fg-body">
     <div class="fg-top"><span id="fgCount"></span><span class="fg-esc" aria-hidden="true">Esc</span><button type="button" class="fg-x" aria-label="Close (Esc)">×</button></div>
     <div class="fg-meta" id="fgMeta"></div>
