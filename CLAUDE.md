@@ -33,6 +33,7 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   - Fraunces italic: the accent word in each title and the captions.
   - Manrope: body text and labels. Labels are 800 weight, uppercase, .14em tracking.
 - **Palette:** charcoal `#1b1a18`, paper `#efe4cf`, gold `#f2c230`, Ukraine blue `#0057b7` (solid fills) and `#5b9cf2` (text). Chapters with class `ua` use blue accents.
+- **Round labels:** each chapter's `.yr` reads ROUND (Manrope label) plus a Fraunces italic numeral (`.rn`, 2.7em, line-height 0 so the row keeps its height), then the date. These replace the spelled-out round words; they are not the removed outlined numbers.
 - **Title alignment:**
   - The italic `em.s` uses `line-height:.6`, and its word box is nudged by `top:var(--emfix,-.04em)` so the two fonts share a baseline.
   - Titles use `line-height:1` so the taller italic capitals don't touch the line above.

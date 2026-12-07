@@ -315,6 +315,10 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 
 @media (prefers-reduced-motion:reduce){.stb b,.stb .arr i,.snd-btn[aria-pressed=true] i,#intro .go.snd,#intro .go.snd::after,#intro .iedge{animation:none!important}}
 ::selection{background:#f2c230;color:#1b1a18}
+/* round label: small caps word + a big Fraunces italic numeral on the label's baseline; line-height 0 so the row keeps its height */
+.yr .rd{display:inline-flex;align-items:baseline;gap:.4em}
+.yr .rn{font:italic 400 2.7em/0 Fraunces,Georgia,serif;letter-spacing:-.02em;text-transform:none;color:var(--ink,#efe4cf);position:relative;top:.04em}
+body .yr:has(.rd){align-items:baseline}
 </style>
 </head>
 <body>
@@ -407,7 +411,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 1 CHILDHOOD -->
 <section class="ch ua" data-name="I · Childhood">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round one</span><i>1987 – 1992</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">1</em></span><i>1987 – 1992</i></div>
    <h2 class="ttl split">Before the <em class="s">Glory</em></h2>
   <div class="note n1"><small>Simferopol → Chernihiv region</small><p>Simferopol, 1987. A sickly, frail boy in a family with very little.</p><p>When the Soviet Union collapsed, they moved north to his mother’s village to get through the hard years. He looked after cattle and, by his own account, was <b>a bit of a hooligan.</b></p></div></div>
   <div class="layer far" data-s="far:fields"></div>
@@ -418,7 +422,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 2 FOOTBALL -->
 <section class="ch" data-name="II · Football & hopak">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round two</span><i>1990s – 2002</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">2</em></span><i>1990s – 2002</i></div>
    <h2 class="ttl split">A Different <em class="s">Dream</em></h2>
   <div class="note n1"><small>SC Tavriya youth academy</small><p>He didn’t dream of boxing. He dreamed of football, and played in Tavriya’s youth teams until he was fifteen. He danced, too.</p><p>Then his father said the family could no longer pay for training or kit. <b>Try boxing.</b> The dancer’s feet came with him.</p></div></div>
   <div class="layer far" data-s="far:stands"></div>
@@ -429,7 +433,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 3 GYM -->
 <section class="ch ua" data-name="III · First gloves">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round three</span><i>2002</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">3</em></span><i>2002</i></div>
    <h2 class="ttl split">The First <em class="s">Bell</em></h2>
   <div class="note n1"><small>A late start</small><p>Fifteen is late to start boxing. He lost his very first fight and wondered if it was for him. His coach told him to try again.</p><p>At university in Lviv, a severe pneumonia nearly ended everything. <b>He came back.</b></p></div></div>
   <div class="layer far" data-s="far:windows"></div>
@@ -440,7 +444,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 4 LONDON -->
 <section class="ch" data-name="IV · London 2012">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round four</span><i>11.08.2012</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">4</em></span><i>11.08.2012</i></div>
    <h2 class="ttl split">Dancing with <em class="s">Gold</em></h2>
   <div class="note n1"><small>335 wins, 15 losses as an amateur</small><p>Beijing 2008 ended in defeat to Italy’s Clemente Russo. In the London 2012 final he met Russo again and won 14–11.</p><p>Then he danced the hopak in the ring. <b>The boy who couldn’t afford football boots was Olympic champion.</b></p></div></div>
   <div class="layer far" data-s="far:arena"></div>
@@ -451,7 +455,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 5 CRUISERWEIGHT -->
 <section class="ch ua" data-name="V · Cruiserweight">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round five</span><i>2013 – 2018</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">5</em></span><i>2013 – 2018</i></div>
    <h2 class="ttl split">The <em class="s">Undisputed</em></h2>
   <div class="note n1"><small>World Boxing Super Series</small><p>He turned professional in 2013 and won a world title in only his tenth fight.</p><p>Then he went after every other champion: Berlin, Riga, Moscow. By July 2018 he held all four belts, <b>the first cruiserweight ever to do it.</b></p></div></div>
   <div class="layer far" data-s="far:ropes"></div>
@@ -462,7 +466,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 6 HEAVYWEIGHT + WAR -->
 <section class="ch" data-name="VI · Kyiv, 2022">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round six</span><i>2021 – 2022</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">6</em></span><i>2021 – 2022</i></div>
    <h2 class="ttl split">Fighting for <em class="s">More</em></h2>
   <div class="note n1"><small>Too small for heavyweight, they said</small><p>In September 2021 he out-boxed Anthony Joshua in London for three heavyweight belts. Five months later, Russia launched its full-scale invasion of Ukraine.</p><p>He joined a territorial defence unit in Kyiv, then left to face Joshua again, and <b>won it for his country.</b></p></div></div>
   <div class="layer far" data-s="far:beams"></div>
@@ -473,7 +477,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 7 UNDISPUTED -->
 <section class="ch ua" data-name="VII · Undisputed">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round seven</span><i>18.05.2024</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">7</em></span><i>18.05.2024</i></div>
    <h2 class="ttl split">The King of <em class="s">Kings</em></h2>
   <div class="note n1"><small>Riyadh · Riyadh · Wembley</small><p>In 2024 he beat Tyson Fury twice, the first time to become the first undisputed heavyweight champion of the four-belt era.</p><p>In 2025 he knocked out Daniel Dubois at Wembley. <b>Undisputed twice, like only Muhammad Ali before him.</b></p></div></div>
   <div class="layer far" data-s="far:stadium"></div>
@@ -505,7 +509,7 @@ section:has(.p2) .n1{top:34vh}
 <!-- 8 PYRAMIDS / LAST DANCE -->
 <section class="ch" data-name="VIII · The last dance">
  <div class="stage">
-  <div class="copy"><div class="yr"><span>Round eight</span><i>2026 →</i></div>
+  <div class="copy"><div class="yr"><span class="rd">Round <em class="rn">8</em></span><i>2026 →</i></div>
    <h2 class="ttl split">One Last <em class="s">Dance</em></h2>
   <div class="note n1"><small>Giza, 23.05.2026</small><p>At the Pyramids of Giza he stopped Rico Verhoeven in the eleventh and dedicated it to Ukraine’s people and soldiers.</p><p>A month later he gave up his belts. <b>One last dance remains.</b> Talks with Deontay Wilder fell through in autumn 2026; his final opponent is still unknown.</p></div></div>
   <div class="layer far" data-s="far:sun"></div>
