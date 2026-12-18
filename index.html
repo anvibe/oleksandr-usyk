@@ -318,6 +318,33 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 
 @media (prefers-reduced-motion:reduce){.stb b,.stb .arr i,.snd-btn[aria-pressed=true] i,#intro .go.snd,#intro .go.snd::after,#intro .iedge{animation:none!important}}
 ::selection{background:#f2c230;color:#1b1a18}
+/* top bar: label caps + one Fraunces italic word, like the titles */
+.top .brand{display:inline-flex;align-items:baseline;gap:.5em;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.top .brand em,.snd-l em{font:italic 400 21px/0 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;position:relative;top:.06em}
+.snd-btn{gap:12px}
+.top .snd-l{display:inline-flex;align-items:baseline;gap:.45em;font-size:11px}
+.top .brand>span{font-size:11px}
+.snd-l em{display:inline-block;min-width:1.6em;text-align:left}
+/* the bell badge: a thin ring holding the equaliser */
+.snd-ring{display:inline-flex;align-items:center;justify-content:center;gap:2.5px;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.snd-ring i{width:1.5px;height:12px}
+.snd-btn:hover .snd-ring{transform:rotate(-12deg) scale(1.08)}
+.snd-btn:active .snd-ring{transform:scale(.92)}
+@media(max-width:600px){.top .brand>span{display:none}}
+/* custom cursor (mouse and trackpad only) */
+#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s}
+#cur.on{opacity:1}
+#cur .cd,#cur .cr{position:fixed;left:0;top:0;border-radius:50%;mix-blend-mode:difference}
+#cur .cd{width:6px;height:6px;margin:-3px 0 0 -3px;background:#efe4cf;transition:scale .25s}
+#cur .cr{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #efe4cf;display:grid;place-items:center;transition:scale .45s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s}
+#cur .cr b{font:italic 400 15px Fraunces,Georgia,serif;color:#1b1a18;opacity:0;scale:.6;transition:opacity .25s,scale .35s}
+#cur.hov .cr{scale:1.6}
+#cur.hov .cd,#cur.lab .cd{scale:0}
+#cur.lab .cr{scale:2.1;background:#f2c230;border-color:#f2c230;mix-blend-mode:normal}
+#cur.lab .cr b{opacity:1;scale:calc(1/2.1)}
+#cur.dn .cr{scale:.85}
+#cur.hov.dn .cr{scale:1.35}
+html.cur-on,html.cur-on *{cursor:none!important}
 </style>
 </head>
 <body>
@@ -349,7 +376,7 @@ html.intro-on body{overflow:hidden}
 .bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:21}
 </style>
 <div class="bar" id="bar"></div>
-<div class="top"><b>USYK</b><span class="tr"><button type="button" id="sndBtn" class="snd-btn" aria-pressed="false" aria-label="Sound on or off"><i></i><i></i><i></i><i></i><span>Sound off</span></button></span></div>
+<div class="top"><b class="brand"><span>A tribute to</span> <em>Usyk</em></b><span class="tr"><button type="button" id="sndBtn" class="snd-btn" aria-pressed="false" aria-label="Sound on or off"><span class="snd-ring" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-l">Sound <em>Off</em></span></button></span></div>
 
 <style>
 .ch{position:relative;height:260vh}
@@ -588,7 +615,7 @@ window.SND=(()=>{const S={ac:null,on:false,master:null,mus:null,musBuf:null,lp:n
    const nb=ac.createBufferSource();nb.buffer=noiseBuf(ac,.05);const hf=ac.createBiquadFilter();hf.type='highpass';hf.frequency.value=3000;const ng=ac.createGain();ng.gain.setValueAtTime(v*.5,t0);ng.gain.exponentialRampToValueAtTime(.001,t0+.05);nb.connect(hf).connect(ng).connect(S.master);nb.start(t0)})};
  S.boom=t=>{const ac=S.ac;if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(32,t+1.2);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(S.master);o.start(t);o.stop(t+2)};
  S.setOn=v=>{S.on=v;const ac=S.init();if(!ac)return;const t=ac.currentTime;S.master.gain.cancelScheduledValues(t);S.master.gain.setTargetAtTime(v?1:0,t,.25);
-  if(v){ac.resume();if(S.musBuf&&!S.src&&!S.deferMusic)S.play(0)}const b=document.getElementById('sndBtn');if(b){b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Sound on':'Sound off'}};
+  if(v){ac.resume();if(S.musBuf&&!S.src&&!S.deferMusic)S.play(0)}const b=document.getElementById('sndBtn');if(b){b.setAttribute('aria-pressed',v);b.querySelector('.snd-l em').textContent=v?'On':'Off'}};
  /* called every frame: page progress and finale progress shape the mix */
  S.update=(page,fin)=>{if(!S.ac||!S.on)return;const t=S.ac.currentTime;
   const vol=.14+.5*Math.pow(page,1.4)+(fin>0?.36*Math.min(1,fin/.6):0),cut=500+19000*Math.pow(Math.min(1,page*1.05+fin),2);
@@ -1104,5 +1131,21 @@ window.__FIN_N=76;
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}}
 </script>
+<div id="cur" aria-hidden="true"><span class="cd"></span><span class="cr"><b></b></span></div>
+<script>/* custom cursor: dot follows the pointer, the ring trails it; grows over anything clickable and says "Open" over fight tickets */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const C=document.getElementById('cur'),d=C.querySelector('.cd'),r=C.querySelector('.cr'),lab=r.querySelector('b');
+ document.documentElement.classList.add('cur-on');
+ let x=-99,y=-99,rx=-99,ry=-99,seen=0;
+ const tick=()=>{rx+=(x-rx)*.18;ry+=(y-ry)*.18;d.style.translate=`${x}px ${y}px`;r.style.translate=`${rx}px ${ry}px`;requestAnimationFrame(tick)};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;requestAnimationFrame(tick)}C.classList.add('on');
+  const t=e.target.closest&&e.target.closest('.tix,a,button,[role=button],label,summary');
+  const L=t&&t.classList.contains('tix')?'Open':'';
+  C.classList.toggle('hov',!!t&&!L);C.classList.toggle('lab',!!L);if(L&&lab.textContent!==L)lab.textContent=L},{passive:true});
+ document.addEventListener('pointerleave',()=>C.classList.remove('on'));
+ addEventListener('blur',()=>C.classList.remove('on'));
+ addEventListener('pointerdown',()=>C.classList.add('dn'));
+ addEventListener('pointerup',()=>C.classList.remove('dn'));
+})();</script>
 </body>
 </html>
