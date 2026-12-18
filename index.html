@@ -851,7 +851,7 @@ else{
       const reveal=()=>{if(finished)return;finished=true;
         /* the page's first full frame (scroll unlock, layer paints, texture uploads) costs ~100 ms: do it while the round card holds still and covers the screen, not while the hero animates */
         const wake=()=>{document.documentElement.classList.remove('intro-on');window.__inert(false,I);if(lenis)lenis.start()};
-        gsap.timeline({onComplete:()=>{wake();I.style.pointerEvents='none';/* removing the intro costs a frame: do it once the hero has finished arriving */setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>I.remove())},2600)}})
+        gsap.timeline({onComplete:()=>{wake();I.style.pointerEvents='none';I.style.visibility='hidden';/* hides its vignette too *//* removing the intro costs a frame: do it once the hero has finished arriving */setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>I.remove())},2600)}})
           .call(()=>{if(AC&&window.SND.on){const t=AC.currentTime+.05;window.SND.bell(t);calm(AC,t+.6);window.SND.deferMusic=false;setTimeout(()=>{if(window.SND.on&&!window.SND.src)window.SND.play(0,5)},1400)}else if(window.SND)window.SND.deferMusic=false},null,0)
           .call(()=>{edge.style.animation='none'},null,0)
           .set(rc.k,{opacity:0,y:14}).set(rc.b,{yPercent:105}).set(rc.e,{yPercent:110,opacity:0}).set(rc.l,{scaleX:0}).set(rc.r,{opacity:0}).set(rc.band,{yPercent:100})
