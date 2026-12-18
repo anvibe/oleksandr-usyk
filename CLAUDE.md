@@ -3,7 +3,12 @@
 An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine rounds. Its thread: a boy from Crimea who couldn't afford football boots put on boxing gloves instead and became a two-time undisputed heavyweight champion. Designed by NOCODO, with every image, film frame and music track generated in Evom.
 
 ## Structure
-- `index.html` contains the whole site: markup, CSS and JS in one file, with no build step. Serve the folder with a static server (`npx serve .`).
+- No build step. Serve the folder with a static server (`npx serve .` or `python3 -m http.server`).
+  - `index.html`: markup only, plus the tiny inline CDN fallback and `window.__inert`.
+  - `style.css`: all styles, in cascade order (one sheet; later rules win ties, so keep new rules at the end of their section).
+  - `js/sound.js`: the Web Audio engine (`window.SND`); it runs before the libraries load.
+  - `js/app.js`: everything else, in order: fight data and tickets, chapter scenes, scroll choreography and intro, WebGL and cloth, grain, scroll hint, magnetic Enter, closing gloves, the record strip, cursor.
+  - The three files are linked with `?v=N`; bump the number when you change a file so browsers and GitHub Pages fetch the new one. Images use `?v=` too (`'frames/'+f[6]+'.webp?v=N'`, the closing film frames).
 - `frames/` holds the images:
   - `01-…10-*.webp`: story prints, one per chapter.
   - `fights/`: images for the fight pages. Files starting `m` are the fight-moment images.
@@ -54,4 +59,5 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   - He vacated his titles in June 2026.
   - The Wilder farewell talks collapsed in autumn 2026, so his final opponent is still unknown.
 - The owner removed these on purpose; don't add them back: a skip-intro button, the outlined chapter numbers, the chapter name in the top bar, and the Sources list.
-- The impeccable detector (github.com/pbakaus/impeccable, build with `RUSTUP_TOOLCHAIN=stable cargo build --release -p impeccable`, then `impeccable detect index.html`) leaves 6 findings on purpose: Fraunces is the locked accent font, the torn-paper clip-paths on `.note` and `.print`, the punch flash halo, the curtain's engraved hatching, and two full-bleed film sections it reads as cramped. Don't add coloured glow shadows or gradient-clipped text.
+- The impeccable detector (github.com/pbakaus/impeccable, build with `RUSTUP_TOOLCHAIN=stable cargo build --release -p impeccable`, then `impeccable detect index.html style.css`) leaves 6 findings on purpose: Fraunces is the locked accent font, the torn-paper clip-paths on `.note` and `.print`, the punch flash halo, the curtain's engraved hatching, and two full-bleed film sections it reads as cramped. Don't add coloured glow shadows or gradient-clipped text.
+- Before and after any CSS or layout change, run a computed-style snapshot of every element at 1440, 768 and 390 px wide, before and after the intro, and compare: the December 2026 cleanup (duplicate rules merged, safe `body .` prefixes removed, files split) changed nothing on screen by that measure. The remaining `body .` prefixes and `!important`s are load-bearing.
