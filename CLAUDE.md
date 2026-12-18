@@ -36,6 +36,7 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   - Fraunces italic: the accent word in each title and the captions.
   - Manrope: body text and labels. Labels are 800 weight, uppercase, .14em tracking.
 - **Palette:** charcoal `#1b1a18`, paper `#efe4cf`, gold `#f2c230`, Ukraine blue `#0057b7` (solid fills) and `#5b9cf2` (text). Chapters with class `ua` use blue accents.
+- **Title colours:** the accent words alternate blue (`--ual`) and gold down the page, starting with the hero's *Usyk* in blue: Usyk, Glory, Dream, Bell, Gold, Undisputed, More, Kings, 0 losses, Dance, Oleksandr, then Undefeated in gold. The end card's *Ukraine's champion* stays dark blue because it sits on paper.
 - **Title alignment:**
   - The italic `em.s` uses `line-height:.6`, and its word box is nudged by `top:var(--emfix,-.04em)` so the two fonts share a baseline.
   - Titles use `line-height:1` so the taller italic capitals don't touch the line above.
