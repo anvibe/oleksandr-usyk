@@ -18,7 +18,7 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   2. The gloves punch: 38 frames, about 0.8 s of wind-up before the hit (`T_HIT`), then about 1 s of settle.
   3. The bell rings and the torn-hills curtain (`.iedge`, `.iwfill`) rises.
   4. The "Seconds out / ROUND *One* / Simferopol · 1987" card appears, with a hills band (`.rcband`).
-  5. The curtain slides up to show the hero; its hills band fades as it lifts so the pattern never stacks with the hero's own hills. `window.__heroTl` plays.
+  5. The curtain slides up to show the hero in one clean lift: the round card, its text and the hills band ride up with it, and nothing fades (fades here read as a glitch). `window.__heroTl` plays.
 - **Chapters:** each section (`.ch`) has a sticky `.stage` and torn engraved layers (`.layer.far`). Those layers are drawn in code by `paint()` from their `data-s="far:<scene>"` names. `.print` figures rise with parallax. One `frame()` loop handles the transforms, so don't put GSAP transforms on `.layer` or `.print`. Use the CSS `translate`/`rotate` properties instead, as the hero scroll hint does.
 - **Closing gloves (`.glv`):** the last section, after the end card, the intro's first 9 punch frames play backwards as you scroll, so the gloves part again. "STILL *UNDEFEATED*" appears under "The final bell", and the bell rings once if sound is on.
 - **Fight pages:** the fight data is the `fights` array, with fields `[date, opponent, result, city, meaning, goldFlag, imgPath, story, momentCaption?, focusX?]`.

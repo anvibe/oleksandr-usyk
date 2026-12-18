@@ -862,11 +862,9 @@ else{
           .to(rc.l,{scaleX:1,duration:.7,ease:'power3.out'},'<.2')
           .to(rc.r,{opacity:1,duration:.5},'<.1')
           .to(rc.band,{yPercent:0,duration:1.1,ease:'expo.out'},'<-.6')
-          .to([rc.k,rc.rw],{opacity:0,duration:.35},'+=.55')
-          .to(rc.t,{yPercent:-30,opacity:0,duration:.5,ease:'power2.in'},'<')
-          .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'<.2')
-          .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:.9,ease:'power3.inOut'},'<.1')
-          .to(rc.band,{opacity:0,duration:.35,ease:'power1.in'},'<')};
+          /* one clean lift: the card, its text and the hills band ride up with the curtain, nothing fades */
+          .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'+=.75')
+          .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:1,ease:'power3.inOut'},'<.1')};
       const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H}};
       const ok=k=>{const im=imgs[k];return im&&im.complete&&im.naturalWidth};
       const put=(im,a)=>{const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;cx.globalAlpha=a;cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1};
