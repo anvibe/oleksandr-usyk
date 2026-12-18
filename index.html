@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -190,7 +190,8 @@
 /* keyboard and screen readers only reach what is on screen: everything outside `keep` goes inert */
 window.__inert=(on,...keep)=>{for(const el of document.body.children){if(/^(SCRIPT|STYLE|svg)$/i.test(el.tagName)||keep.includes(el))continue;el.inert=on}};</script>
 
-<div id="cur" aria-hidden="true"><span class="tg"><i></i><b><span class="t-drag">← <em>Drag</em> →</span><span class="t-open"><em>Open</em> the fight →</span></b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
-<script src="js/app.js?v=1"></script>
+<div class="rnd" aria-hidden="true"><span class="rnd-k">Round</span><span class="rnd-n"><b><span id="rndNo">01</span></b><i>/ 08</i></span></div>
+<div id="cur" aria-hidden="true"><span class="tg"><i></i><b><span class="t-drag">← <em>Drag</em> →</span><span class="t-open"><em>Open</em> the fight →</span></b></span><svg class="ca" width="32" height="32" viewBox="0 0 32 32"><g class="sh"><g transform="translate(3.94 2.25) rotate(-30 12.2 14.8)"><path d="M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z"/><path d="M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z"/></g></g><g class="fg"><g transform="translate(3.94 2.25) rotate(-30 12.2 14.8)"><path d="M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z"/><path d="M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z"/><path class="ln" d="M5.6 8.4V12.6C5.6 13.7 6.5 14.5 7.6 14.5H11.6M7.6 22.9H18.6"/></g></g></svg></div>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -427,14 +427,15 @@ body .end{min-height:100svh;display:flex;flex-direction:column;justify-content:f
 @media(max-width:600px){.top .brand>span{display:none}
 }
 /* custom cursor (mouse and trackpad only). With reduced motion: a static cut-paper CSS cursor */
-html.cur-css,html.cur-css *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23f2c230%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23efe4cf%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,auto!important}
-html.cur-css :is(a,button,[role=button],label,summary,.tix),html.cur-css :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23efe4cf%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
+html.cur-css,html.cur-css *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate%282.4 2.4%29%22%3E%3Cg transform=%22translate%283.94 2.25%29 rotate%28-30 12.2 14.8%29%22 fill=%22%23f2c230%22%3E%3Cpath d=%22M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z%22/%3E%3Cpath d=%22M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate%283.94 2.25%29 rotate%28-30 12.2 14.8%29%22 fill=%22%23efe4cf%22 stroke=%22%231b1a18%22 stroke-width=%221.25%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z%22/%3E%3Cpath d=%22M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z%22/%3E%3Cpath d=%22M5.6 8.4V12.6C5.6 13.7 6.5 14.5 7.6 14.5H11.6M7.6 22.9H18.6%22 fill=%22none%22 stroke=%22%231b1a18%22/%3E%3C/g%3E%3C/svg%3E") 6 8,auto!important}
+html.cur-css :is(a,button,[role=button],label,summary,.tix),html.cur-css :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cg transform=%22translate%282.4 2.4%29%22%3E%3Cg transform=%22translate%283.94 2.25%29 rotate%28-30 12.2 14.8%29%22 fill=%22%23efe4cf%22%3E%3Cpath d=%22M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z%22/%3E%3Cpath d=%22M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z%22/%3E%3C/g%3E%3C/g%3E%3Cg transform=%22translate%283.94 2.25%29 rotate%28-30 12.2 14.8%29%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.25%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M7.6 19.6H18.6V25.4C18.6 26.4 17.8 27.2 16.8 27.2H9.4C8.4 27.2 7.6 26.4 7.6 25.4Z%22/%3E%3Cpath d=%22M8 2.5H15.5C19.6 2.5 22 5.2 22 9V14.5C22 17.8 19.8 20 16.6 20H9.5C6.6 20 4.6 18.2 4.6 15.6V14.2C3.2 13.8 2.4 12.6 2.4 11.2C2.4 9.5 3.7 8.4 5.2 8.4H5.6V5.2C5.6 3.7 6.6 2.5 8 2.5Z%22/%3E%3Cpath d=%22M5.6 8.4V12.6C5.6 13.7 6.5 14.5 7.6 14.5H11.6M7.6 22.9H18.6%22 fill=%22none%22 stroke=%22%231b1a18%22/%3E%3C/g%3E%3C/svg%3E") 6 8,pointer!important}
 /* otherwise a live paper arrow: pinned to the pointer, it tilts as its body trails, its gold edge lags behind, and over fight tickets a torn gold tag swings from it */
 html.cur-dom,html.cur-dom *{cursor:none!important}
 #cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
 #cur.on{opacity:1}
-#cur .ca{position:fixed;left:-4px;top:-3px;overflow:visible;transform-origin:4px 3px;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
-#cur .ca .fg{fill:#efe4cf;stroke:#1b1a18;stroke-width:1.3;stroke-linejoin:round;transition:fill .2s}
+#cur .ca{position:fixed;left:-6.3px;top:-8.5px;overflow:visible;transform-origin:6.3px 8.5px;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+#cur .ca .fg{fill:#efe4cf;stroke:#1b1a18;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;transition:fill .2s}
+#cur .ca .ln{fill:none}
 #cur .ca .sh{fill:#f2c230;transition:fill .2s}
 #cur.hov .ca{scale:1.14}
 #cur.hov .ca .fg{fill:#f2c230}
@@ -534,3 +535,13 @@ section:has(.p2) .n1{top:34vh}
 .grid span{color:#5e543f;font-size:15px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #c9bc9f;padding-top:18px;font-size:14px;color:#5e543f}
 .flag{height:12px;background:linear-gradient(90deg,#1d4fa8 50%,var(--gold) 50%)}
+
+/* round counter: a small segmented control, bottom left; the number rolls as the chapters change (hidden over the hero, the film and the end) */
+.rnd{position:fixed;left:max(4vw,16px);bottom:22px;z-index:21;display:flex;height:32px;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#efe4cf;opacity:0;translate:0 10px;transition:opacity .45s,translate .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rnd.on{opacity:1;translate:0 0}
+.rnd>span{display:flex;align-items:center;border:1px solid rgba(239,228,207,.55);background:rgba(27,26,24,.72);padding:0 12px}
+.rnd .rnd-n{border-left:0;background:#0057b7;border-color:#0057b7;gap:6px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.rnd .rnd-n b{display:block;height:1.2em;overflow:hidden;font-weight:800}
+.rnd .rnd-n b span{display:block;line-height:1.2em}
+.rnd .rnd-n i{font-style:normal;opacity:.75}
+@media(max-width:700px){.rnd{bottom:14px;height:28px}}

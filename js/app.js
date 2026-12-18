@@ -581,3 +581,19 @@ window.__FIN_N=76;
  addEventListener('pointerdown',()=>C.classList.add('dn'));
  addEventListener('pointerup',()=>C.classList.remove('dn'));
 })();
+
+/* round counter: follows the chapter labels (Round one to eight); hidden over the hero, the closing film, the end card and the gloves */
+(()=>{const R=document.querySelector('.rnd'),no=document.getElementById('rndNo');if(!R||!no)return;
+ const chs=[...document.querySelectorAll('.ch:not(.hero)')],strip=document.querySelector('.strip'),hero=document.querySelector('.ch.hero');
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,shown=false,raf=0;
+ const set=n=>{if(n===cur)return;const up=n>cur;cur=n;const t=String(n).padStart(2,'0');
+   if(RM||!window.gsap){no.textContent=t;return}
+   gsap.to(no,{yPercent:up?-100:100,duration:.18,ease:'power2.in',onComplete:()=>{no.textContent=t;gsap.fromTo(no,{yPercent:up?100:-100},{yPercent:0,duration:.32,ease:'power3.out'})}})};
+ const check=()=>{raf=0;const mid=innerHeight*.5;let n=0,on=false;
+   chs.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid){n=i+1;if(r.bottom>mid)on=true}});
+   if(strip){const r=strip.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid)on=true}
+   if(document.documentElement.classList.contains('intro-on'))on=false;
+   if(n)set(n);if(on!==shown){shown=on;R.classList.toggle('on',on)}};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(check)};
+ addEventListener('scroll',q,{passive:true});addEventListener('resize',q);q();
+})();
