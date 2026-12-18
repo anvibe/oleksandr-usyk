@@ -566,7 +566,8 @@ section:has(.p2) .n1{top:34vh}
 .strip{position:relative;height:420vh}
 .strip .stage{display:flex;flex-direction:column;justify-content:center}
 .strip h2{font-size:clamp(38px,6vw,84px);text-transform:uppercase;font-stretch:112%;padding:0 max(4vw,16px);margin-bottom:5vh}
-.track{display:flex;gap:28px;padding:0 max(4vw,16px);will-change:transform;width:max-content}
+.track{display:flex;gap:28px;padding:0 max(4vw,16px) 0 max(26vw,16px);will-change:transform;width:max-content}
+@media(max-width:900px){.track{padding-left:12vw}}
 .tix{flex:none;width:min(300px,74vw);background:var(--paper);color:#1b1a18;padding:22px 22px 18px;position:relative;clip-path:polygon(0 0,100% 0,100% 44%,96% 48%,100% 52%,100% 100%,0 100%,0 52%,4% 48%,0 44%)}
 .tix:nth-child(odd){transform:rotate(-1.6deg)}
 .tix:nth-child(even){transform:rotate(1.4deg) translateY(18px)}
@@ -775,7 +776,7 @@ function frame(){
   for(const s of secs){
     const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
     const p=clamp(-r.top/(r.height-vh));
-    if(s.classList.contains('strip')){const max=track.scrollWidth-innerWidth+40,tx=ease(p*1.05)*Math.max(0,max);track.style.transform=`translate3d(${-tx}px,0,0)`;window.__tl&&window.__tl(tx);continue}
+    if(s.classList.contains('strip')){const max=track.scrollWidth-innerWidth+40,q=clamp((p-.07)/.88),tx=q*q*(3-2*q)*Math.max(0,max);track.style.transform=`translate3d(${-tx}px,0,0)`;window.__tl&&window.__tl(tx);continue}
     const far=s.querySelector('.far'),near=s.querySelector('.near');
     const hero=s.classList.contains('hero');
     s.querySelectorAll('.print').forEach((pr,j)=>{const q=ease((hero?.25+p*1.4:p*1.5-.05)-j*.12);pr.style.transform=`translate3d(0,${(1-q)*115-Math.max(0,p-.6)/.4*(hero?72:64)}%,0) rotate(${(1-q)*(j?-7:5)+(j?-3:-1.2)}deg)`;const im=pr.firstElementChild;im.style.transform=`scale(${1.14-q*.1-p*.04})`});
@@ -1194,8 +1195,8 @@ window.__FIN_N=76;
  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,GS=!!(window.gsap&&window.ScrollTrigger)&&!RM;
  const L=()=>window.__lenis;let tx=0,cur=-1;
  const maxT=()=>Math.max(1,track.scrollWidth-innerWidth+40);
- /* inverse of the scroll -> track mapping in frame(): tx = ease(p*1.05)*max, ease = 1-(1-t)^3 (linear with reduced motion) */
- const yFor=t=>{const e=Math.max(0,Math.min(1,t/maxT()));const p=GS?(1-Math.cbrt(1-e))/1.05:e;const top=S.getBoundingClientRect().top+scrollY;return top+Math.max(0,Math.min(1,p))*(S.offsetHeight-innerHeight)};
+ /* inverse of the scroll -> track mapping in frame(): a short hold, then smoothstep over p .07–.95 (linear with reduced motion) */
+ const yFor=t=>{const e=Math.max(0,Math.min(1,t/maxT()));const p=GS?.07+.88*(.5-Math.sin(Math.asin(1-2*e)/3)):e;const top=S.getBoundingClientRect().top+scrollY;return top+Math.max(0,Math.min(1,p))*(S.offsetHeight-innerHeight)};
  const go=(t,o)=>{const y=yFor(t);L()?L().scrollTo(y,o||{duration:1.1}):scrollTo({top:y,behavior:o&&o.immediate?'auto':'smooth'})};
  /* the counter follows progress through the strip: 01 at the start, last at the end */
  window.__tl=t=>{tx=t;const best=Math.round(Math.max(0,Math.min(1,t/maxT()))*(tix.length-1));
