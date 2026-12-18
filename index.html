@@ -331,20 +331,15 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 .snd-btn:hover .snd-ring{transform:rotate(-12deg) scale(1.08)}
 .snd-btn:active .snd-ring{transform:scale(.92)}
 @media(max-width:600px){.top .brand>span{display:none}}
-/* custom cursor (mouse and trackpad only) */
-#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s}
-#cur.on{opacity:1}
-#cur .cd,#cur .cr{position:fixed;left:0;top:0;border-radius:50%;mix-blend-mode:difference}
-#cur .cd{width:6px;height:6px;margin:-3px 0 0 -3px;background:#efe4cf;transition:scale .25s}
-#cur .cr{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #efe4cf;display:grid;place-items:center;transition:scale .45s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s}
-#cur .cr b{font:italic 400 15px Fraunces,Georgia,serif;color:#1b1a18;opacity:0;scale:.6;transition:opacity .25s,scale .35s}
-#cur.hov .cr{scale:1.6}
-#cur.hov .cd,#cur.lab .cd{scale:0}
-#cur.lab .cr{scale:2.1;background:#f2c230;border-color:#f2c230;mix-blend-mode:normal}
-#cur.lab .cr b{opacity:1;scale:calc(1/2.1)}
-#cur.dn .cr{scale:.85}
-#cur.hov.dn .cr{scale:1.35}
-html.cur-on,html.cur-on *{cursor:none!important}
+/* custom cursor (mouse and trackpad only): a cut-paper arrow with a gold offset edge, gold over anything clickable */
+html.cur-on,html.cur-on *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23f2c230%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23efe4cf%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,auto!important}
+html.cur-on :is(a,button,[role=button],label,summary,.tix),html.cur-on :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23efe4cf%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
+/* over fight tickets a gold disc trails the arrow and says Open */
+#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}
+#cur .cr{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#f2c230;display:grid;place-items:center;scale:0;opacity:0;transition:scale .45s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#cur .cr b{font:italic 400 16px Fraunces,Georgia,serif;color:#1b1a18}
+#cur.lab .cr{scale:1;opacity:1}
+#cur.lab.dn .cr{scale:.9}
 </style>
 </head>
 <body>
@@ -1131,19 +1126,20 @@ window.__FIN_N=76;
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}}
 </script>
-<div id="cur" aria-hidden="true"><span class="cd"></span><span class="cr"><b></b></span></div>
-<script>/* custom cursor: dot follows the pointer, the ring trails it; grows over anything clickable and says "Open" over fight tickets */
-(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const C=document.getElementById('cur'),d=C.querySelector('.cd'),r=C.querySelector('.cr'),lab=r.querySelector('b');
+<div id="cur" aria-hidden="true"><span class="cr"><b></b></span></div>
+<script>/* custom cursor: the paper arrow is a real CSS cursor (no lag); over fight tickets a gold "Open" disc trails it */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  document.documentElement.classList.add('cur-on');
- let x=-99,y=-99,rx=-99,ry=-99,seen=0;
- const tick=()=>{rx+=(x-rx)*.18;ry+=(y-ry)*.18;d.style.translate=`${x}px ${y}px`;r.style.translate=`${rx}px ${ry}px`;requestAnimationFrame(tick)};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!seen){seen=1;rx=x;ry=y;requestAnimationFrame(tick)}C.classList.add('on');
-  const t=e.target.closest&&e.target.closest('.tix,a,button,[role=button],label,summary');
-  const L=t&&t.classList.contains('tix')?'Open':'';
-  C.classList.toggle('hov',!!t&&!L);C.classList.toggle('lab',!!L);if(L&&lab.textContent!==L)lab.textContent=L},{passive:true});
- document.addEventListener('pointerleave',()=>C.classList.remove('on'));
- addEventListener('blur',()=>C.classList.remove('on'));
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const C=document.getElementById('cur'),r=C.querySelector('.cr'),lab=r.querySelector('b');
+ let x=-200,y=-200,rx=-200,ry=-200,run=0;
+ const tick=()=>{rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.translate=`${rx+34}px ${ry+38}px`;
+  if(C.classList.contains('lab')||Math.abs(x-rx)+Math.abs(y-ry)>.5)requestAnimationFrame(tick);else run=0};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;
+  const on=!!(e.target.closest&&e.target.closest('.tix'));
+  if(on&&!C.classList.contains('lab')){if(!run){rx=x;ry=y}lab.textContent='Open'}
+  C.classList.toggle('lab',on);if(on&&!run){run=1;requestAnimationFrame(tick)}},{passive:true});
+ document.addEventListener('pointerleave',()=>C.classList.remove('lab'));
  addEventListener('pointerdown',()=>C.classList.add('dn'));
  addEventListener('pointerup',()=>C.classList.remove('dn'));
 })();</script>
