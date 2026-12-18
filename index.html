@@ -956,7 +956,7 @@ window.__FIN_N=76;
  addEventListener('resize',()=>{last=-1});}}
 /* fight pages: a ticket grows into a full-screen page */
 {const fights=window.__fights||[];const F=document.getElementById('fight');if(F){const img=F.querySelector('#fgImg'),$=id=>F.querySelector('#'+id);let cur=-1,lastT=null,busy=false;
- const fill=i=>{const f=fights[i];cur=i;img.src='frames/'+f[6]+'.webp?v=3';img.dataset.fx=f[9]!=null?f[9]:.5;img.style.objectPosition=(f[9]!=null?f[9]*100:50)+'% 50%';img.alt='Against '+f[1]+', '+f[3]+' '+f[0].slice(-4)+(f[8]?'. '+f[8]:'');$('fgMeta').textContent=f[0]+' · '+f[3];$('fgName').textContent=f[1];
+ const fill=i=>{const f=fights[i];cur=i;img.src='frames/'+f[6]+'.webp?v=4';img.dataset.fx=f[9]!=null?f[9]:.5;img.style.objectPosition=(f[9]!=null?f[9]*100:50)+'% 50%';img.alt='Against '+f[1]+', '+f[3]+' '+f[0].slice(-4)+(f[8]?'. '+f[8]:'');$('fgMeta').textContent=f[0]+' · '+f[3];$('fgName').textContent=f[1];
    const r=$('fgRes');r.textContent=f[2];r.className='r'+(f[5]?' gold':'');$('fgMean').textContent=f[4];$('fgStory').textContent=f[7];{const st=$('fgStory');if(f[8]){const b=document.createElement('b');b.className='mo';b.textContent=f[8];st.prepend(b)}}$('fgCount').textContent=String(i+1).padStart(2,'0')+' / '+fights.length};
  const rectClip=el=>{const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;return `inset(${Math.max(0,r.top)}px ${Math.max(0,W-r.right)}px ${Math.max(0,H-r.bottom)}px ${Math.max(0,r.left)}px round 4px)`};
  const G=!!window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
