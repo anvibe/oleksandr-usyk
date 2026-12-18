@@ -394,6 +394,9 @@ html.cur-dom,html.cur-dom *{cursor:none!important}
 #cur .tg b{display:block;padding:9px 14px 13px;background:#f2c230;color:#1b1a18;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 82%,93% 100%,84% 86%,74% 97%,63% 85%,52% 99%,41% 86%,30% 97%,19% 85%,9% 98%,0 84%);box-shadow:0 6px 14px rgba(0,0,0,.3);scale:0;transform-origin:50% 0;transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
 #cur .tg b em{font:italic 400 17px/0 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;margin:0 .35em}
 html.dragging #cur .tg b{scale:.92}
+#cur .tg .t-open,#cur.opn .tg .t-drag{display:none}
+#cur.opn .tg .t-open{display:inline}
+#cur .tg .t-open em{margin:0 .3em 0 0}
 #cur.lab .tg i{height:22px}
 #cur.lab .tg b{scale:1}
 #cur.lab .ca{scale:1}
@@ -1216,7 +1219,7 @@ window.__FIN_N=76;
  addEventListener('resize',()=>{cur=-1;window.__tl(tx)});
  requestAnimationFrame(()=>window.__tl(tx));
 })();</script>
-<div id="cur" aria-hidden="true"><span class="tg"><i></i><b>← <em>Drag</em> →</b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
+<div id="cur" aria-hidden="true"><span class="tg"><i></i><b><span class="t-drag">← <em>Drag</em> →</span><span class="t-open"><em>Open</em> the fight →</span></b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
 <script>/* custom cursor: a live cut-paper arrow. It sits exactly on the pointer; only its tilt, its gold edge and the ticket tag carry the motion (spring physics). Reduced motion keeps a static CSS arrow. */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const H=document.documentElement;
@@ -1249,7 +1252,8 @@ window.__FIN_N=76;
   const t=e.target.closest&&e.target.closest('.tix,a,button,[role=button],label,summary');
   /* anywhere over the fights strip (tickets included) the swinging tag says Drag; tickets print their own "Open the fight" */
   const inStrip=!!e.target.closest('.strip .stage')&&!e.target.closest('.tm'),drag=H.classList.contains('dragging');
-  C.classList.toggle('lab',inStrip||drag);C.classList.toggle('hov',!!t&&!inStrip&&!drag);wake()},{passive:true});
+  const op=!drag&&!!e.target.closest('.tix .open');
+  C.classList.toggle('lab',inStrip||drag);C.classList.toggle('opn',op);C.classList.toggle('hov',!!t&&!inStrip&&!drag);wake()},{passive:true});
  document.addEventListener('pointerleave',()=>C.classList.remove('on','lab','hov'));
  addEventListener('blur',()=>C.classList.remove('on'));
  addEventListener('pointerdown',()=>C.classList.add('dn'));
