@@ -849,7 +849,9 @@ else{
       const cv=document.getElementById('introCv'),cx=cv.getContext('2d'),N=38,HIT=9,FPS=24,T_HIT=.8,READY_AT=14,imgs=[];window.__HIT_MS=T_HIT*1000;let n=0,finished=false,started=false;
       const bar=I.querySelector('.load i'),edge=I.querySelector('.iedge'),rcq=q=>I.querySelector('.rcard '+q),rc={k:rcq('.rc-k'),t:rcq('.rc-t'),b:rcq('.rc-t b'),e:rcq('.rc-t em'),rw:rcq('.rc-r'),l:I.querySelectorAll('.rcard .rc-r i'),r:rcq('.rc-r span'),band:I.querySelector('.rcwrap')};
       const reveal=()=>{if(finished)return;finished=true;
-        gsap.timeline({onComplete:()=>{document.documentElement.classList.remove('intro-on');I.remove();window.__inert(false);if(lenis)lenis.start()}})
+        /* the page's first full frame (scroll unlock, layer paints, texture uploads) costs ~100 ms: do it while the round card holds still and covers the screen, not while the hero animates */
+        const wake=()=>{document.documentElement.classList.remove('intro-on');window.__inert(false,I);if(lenis)lenis.start()};
+        gsap.timeline({onComplete:()=>{wake();I.style.pointerEvents='none';/* removing the intro costs a frame: do it once the hero has finished arriving */setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>I.remove())},2600)}})
           .call(()=>{if(AC&&window.SND.on){const t=AC.currentTime+.05;window.SND.bell(t);calm(AC,t+.6);window.SND.deferMusic=false;setTimeout(()=>{if(window.SND.on&&!window.SND.src)window.SND.play(0,5)},1400)}else if(window.SND)window.SND.deferMusic=false},null,0)
           .call(()=>{edge.style.animation='none'},null,0)
           .set(rc.k,{opacity:0,y:14}).set(rc.b,{yPercent:105}).set(rc.e,{yPercent:110,opacity:0}).set(rc.l,{scaleX:0}).set(rc.r,{opacity:0}).set(rc.band,{yPercent:100})
@@ -863,7 +865,8 @@ else{
           .to(rc.r,{opacity:1,duration:.5},'<.1')
           .to(rc.band,{yPercent:0,duration:1.1,ease:'expo.out'},'<-.6')
           /* one clean lift: the card, its text and the hills band ride up with the curtain, nothing fades */
-          .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'+=.75')
+          .call(wake,null,'+=.15')
+          .call(()=>{window.__heroTl&&window.__heroTl.play()},null,'+=.6')
           .to(edge,{y:()=>-(innerHeight*2+edge.offsetHeight+4),duration:1,ease:'power3.inOut'},'<.1')};
       const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&H&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H}};
       const ok=k=>{const im=imgs[k];return im&&im.complete&&im.naturalWidth};
