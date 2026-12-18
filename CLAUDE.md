@@ -30,7 +30,7 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
 - **Custom cursor (`#cur`):** mouse and trackpad only. A live cut-paper arrow (inline SVG: paper fill, thin charcoal outline, gold offset edge) pinned exactly to the pointer with the CSS `translate` property; only its motion is springy: it tilts as its body trails (max 15°), its gold edge lags opposite the movement, and anywhere over the fights strip (tickets included) a torn gold tag swings from it on a thread like a pendulum. It reads "← *Drag* →", and switches to "*Open* the fight →" only while hovering a ticket's printed "Open the fight" (`#cur.opn`). Over buttons and links it turns gold and pops. The loop stops when everything settles. With reduced motion it falls back to a static CSS cursor (`cur-css`, inline SVG data URL, quotes %22-encoded).
 - **Sound** is `window.SND` (Web Audio). The score is muted after impact and starts after the bell (`SND.deferMusic`). The intro sound effects (tension, punch, sub, dust, wind and birds) are generated in code.
 
-- **Dome seal (`emblem(ring,id)`):** an engraved seal of three onion domes with Orthodox crosses, a nod to the churches tattooed on Usyk's sleeve, drawn as inline SVG with ring text. It stamps the gold title tickets and sits top right of the end card ("OLEKSANDR USYK · SIMFEROPOL 1987 · UKRAINE"; above the title under 700 px). The tattoos themselves are never drawn on any figure: that would make the anonymous figures recognisable as him.
+- **Dome seal (`emblem(ring,id)`):** an engraved seal of three onion domes with Orthodox crosses, a nod to the churches tattooed on Usyk's sleeve, drawn as inline SVG with ring text. It stamps the gold title tickets and sits top right of the end card ("OLEKSANDR USYK · SIMFEROPOL 1987 · UKRAINE"; above the title under 700 px). 
 
 ## Design system (locked)
 - **Fonts:**
@@ -45,7 +45,8 @@ An award-style ("awwwards") scroll story about Oleksandr Usyk, told in nine roun
   - After any title change, measure baselines; don't judge by eye.
 
 ## Rules
-- Never depict Usyk's face or likeness, and don't use real photos or YouTube footage. Images show scenes and anonymous figures seen from behind or in silhouette. Opponents may be shown with accurate skin tone, faces hidden.
+- Never depict Usyk's face, and don't use real photos or YouTube footage, not even as Evom references (describe what you need in words). Images show scenes and figures seen from behind or in silhouette. Opponents may be shown with accurate skin tone, faces hidden.
+- By the owner's choice (December 2026), the champion seen from behind carries Usyk's real tattoos, kept consistent everywhere: one slim archangel with a sword and a single wing on the LEFT half of his back only (never crossing the spine, the right half bare), a Ukrainian baroque church with smooth domes among clouds on his left upper arm (never striped onion domes, never St Basil's), clouds on his right upper arm. Hair: short in fights up to 2025, collar-length and swept back for 2026 (Giza and the closing film). The reference card for the tattoos on the Evom Board is "5a6d4680" (closing still, arms raised).
 - New imagery comes from Evom's Board: board_plan, then board_generate, which the owner approves and which costs money on Replicate. Space generations about 15 s apart, because Replicate rate-limits.
 - Keep the facts accurate and check them against current reporting:
   - 25–0 with 16 KOs, and 335–15 as an amateur.
