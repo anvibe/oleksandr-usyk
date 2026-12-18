@@ -536,12 +536,13 @@ section:has(.p2) .n1{top:34vh}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #c9bc9f;padding-top:18px;font-size:14px;color:#5e543f}
 .flag{height:12px;background:linear-gradient(90deg,#1d4fa8 50%,var(--gold) 50%)}
 
-/* round counter: a small segmented control, bottom left; the number rolls as the chapters change (hidden over the hero, the film and the end) */
-.rnd{position:fixed;left:max(4vw,16px);bottom:22px;z-index:21;display:flex;height:32px;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#efe4cf;opacity:0;translate:0 10px;transition:opacity .45s,translate .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.rnd.on{opacity:1;translate:0 0}
-.rnd>span{display:flex;align-items:center;border:1px solid rgba(239,228,207,.55);background:rgba(27,26,24,.72);padding:0 12px}
-.rnd .rnd-n{border-left:0;background:#0057b7;border-color:#0057b7;gap:6px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+/* round counter: a small vertical segmented control, centred on the right edge (in line with the sound button); the number rolls as the chapters change (hidden over the hero, the film and the end) */
+.rnd{position:fixed;right:calc(max(4vw,16px) + 4px);top:50%;z-index:21;display:flex;flex-direction:column;align-items:stretch;width:32px;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#efe4cf;opacity:0;translate:10px -50%;transition:opacity .45s,translate .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.rnd.on{opacity:1;translate:0 -50%}
+.rnd>span{display:flex;align-items:center;justify-content:center;border:1px solid rgba(239,228,207,.55);background:rgba(27,26,24,.72)}
+.rnd .rnd-k{writing-mode:vertical-rl;rotate:180deg;padding:12px 0}
+.rnd .rnd-n{flex-direction:column;border-top:0;background:#0057b7;border-color:#0057b7;padding:9px 0 8px;gap:5px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .rnd .rnd-n b{display:block;height:1.2em;overflow:hidden;font-weight:800}
 .rnd .rnd-n b span{display:block;line-height:1.2em}
-.rnd .rnd-n i{font-style:normal;opacity:.75}
-@media(max-width:700px){.rnd{bottom:14px;height:28px}}
+.rnd .rnd-n i{font-style:normal;opacity:.75;padding-top:5px;border-top:1px solid rgba(239,228,207,.5)}
+@media(max-width:700px){.rnd{width:28px;right:10px}}
