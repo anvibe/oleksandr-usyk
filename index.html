@@ -331,15 +331,27 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 .snd-btn:hover .snd-ring{transform:rotate(-12deg) scale(1.08)}
 .snd-btn:active .snd-ring{transform:scale(.92)}
 @media(max-width:600px){.top .brand>span{display:none}}
-/* custom cursor (mouse and trackpad only): a cut-paper arrow with a gold offset edge, gold over anything clickable */
-html.cur-on,html.cur-on *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23f2c230%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23efe4cf%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,auto!important}
-html.cur-on :is(a,button,[role=button],label,summary,.tix),html.cur-on :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23efe4cf%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
-/* over fight tickets a gold disc trails the arrow and says Open */
-#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none}
-#cur .cr{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#f2c230;display:grid;place-items:center;scale:0;opacity:0;transition:scale .45s cubic-bezier(.2,.8,.2,1),opacity .25s;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-#cur .cr b{font:italic 400 16px Fraunces,Georgia,serif;color:#1b1a18}
-#cur.lab .cr{scale:1;opacity:1}
-#cur.lab.dn .cr{scale:.9}
+/* custom cursor (mouse and trackpad only). With reduced motion: a static cut-paper CSS cursor */
+html.cur-css,html.cur-css *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23f2c230%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23efe4cf%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,auto!important}
+html.cur-css :is(a,button,[role=button],label,summary,.tix),html.cur-css :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23efe4cf%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
+/* otherwise a live paper arrow: pinned to the pointer, it tilts as its body trails, its gold edge lags behind, and over fight tickets a torn gold tag swings from it */
+html.cur-dom,html.cur-dom *{cursor:none!important}
+#cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
+#cur.on{opacity:1}
+#cur .ca{position:fixed;left:-4px;top:-3px;overflow:visible;transform-origin:4px 3px;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
+#cur .ca .fg{fill:#efe4cf;stroke:#1b1a18;stroke-width:1.3;stroke-linejoin:round;transition:fill .2s}
+#cur .ca .sh{fill:#f2c230;transition:fill .2s}
+#cur.hov .ca{scale:1.14}
+#cur.hov .ca .fg{fill:#f2c230}
+#cur.hov .ca .sh{fill:#efe4cf}
+#cur.dn .ca{scale:.88}
+#cur .tg{position:fixed;left:0;top:0;transform-origin:50% 0;display:flex;flex-direction:column;align-items:center;margin-left:-60px;width:120px}
+#cur .tg i{display:block;width:1px;height:0;background:#1b1a18;transition:height .35s cubic-bezier(.2,.8,.2,1)}
+#cur .tg b{display:block;padding:9px 14px 13px;background:#f2c230;color:#1b1a18;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 82%,93% 100%,84% 86%,74% 97%,63% 85%,52% 99%,41% 86%,30% 97%,19% 85%,9% 98%,0 84%);box-shadow:0 6px 14px rgba(0,0,0,.3);scale:0;transform-origin:50% 0;transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
+#cur .tg b em{font:italic 400 17px/0 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;margin-right:.3em}
+#cur.lab .tg i{height:22px}
+#cur.lab .tg b{scale:1}
+#cur.lab .ca{scale:1}
 </style>
 </head>
 <body>
@@ -1126,20 +1138,41 @@ window.__FIN_N=76;
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}}
 </script>
-<div id="cur" aria-hidden="true"><span class="cr"><b></b></span></div>
-<script>/* custom cursor: the paper arrow is a real CSS cursor (no lag); over fight tickets a gold "Open" disc trails it */
+<div id="cur" aria-hidden="true"><span class="tg"><i></i><b><em>Open</em>the fight →</b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
+<script>/* custom cursor: a live cut-paper arrow. It sits exactly on the pointer; only its tilt, its gold edge and the ticket tag carry the motion (spring physics). Reduced motion keeps a static CSS arrow. */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- document.documentElement.classList.add('cur-on');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const C=document.getElementById('cur'),r=C.querySelector('.cr'),lab=r.querySelector('b');
- let x=-200,y=-200,rx=-200,ry=-200,run=0;
- const tick=()=>{rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.translate=`${rx+34}px ${ry+38}px`;
-  if(C.classList.contains('lab')||Math.abs(x-rx)+Math.abs(y-ry)>.5)requestAnimationFrame(tick);else run=0};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;
-  const on=!!(e.target.closest&&e.target.closest('.tix'));
-  if(on&&!C.classList.contains('lab')){if(!run){rx=x;ry=y}lab.textContent='Open'}
-  C.classList.toggle('lab',on);if(on&&!run){run=1;requestAnimationFrame(tick)}},{passive:true});
- document.addEventListener('pointerleave',()=>C.classList.remove('lab'));
+ const H=document.documentElement;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){H.classList.add('cur-css');return}
+ H.classList.add('cur-dom');
+ const C=document.getElementById('cur'),ca=C.querySelector('.ca'),sh=ca.querySelector('.sh'),tg=C.querySelector('.tg');
+ const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
+ let x=-99,y=-99,px=0,py=0,svx=0,svy=0,pvx=0,a=0,av=0,ox=0,oy=0,ovx=0,ovy=0,th=0,tw=0,run=0,still=0;
+ const tick=()=>{
+  const vx=x-px,vy=y-py;px=x;py=y;
+  svx+=(vx-svx)*.3;svy+=(vy-svy)*.3;
+  const acc=svx-pvx;pvx=svx;
+  // tilt: the paper body trails the tip, then wobbles back
+  av+=(clamp(-svx*.9-svy*.2,15)-a)*.16;av*=.74;a+=av;
+  // gold edge: lags opposite the motion on a spring
+  ovx+=(clamp(-svx*.45,7)-ox)*.2;ovx*=.7;ox+=ovx;
+  ovy+=(clamp(-svy*.45,7)-oy)*.2;ovy*=.7;oy+=ovy;
+  // ticket tag: a pendulum hanging from the arrow, kicked by sideways acceleration
+  tw+=-th*.05-acc*.9;tw*=.9;th+=tw;th=clamp(th,40);
+  ca.style.translate=`${x}px ${y}px`;ca.style.rotate=a.toFixed(2)+'deg';
+  sh.setAttribute('transform',`translate(${(2.6+ox).toFixed(2)} ${(2.6+oy).toFixed(2)})`);
+  tg.style.translate=`${x+10}px ${y+22}px`;tg.style.rotate=th.toFixed(2)+'deg';
+  const moving=Math.abs(vx)+Math.abs(vy)+Math.abs(av)+Math.abs(a)+Math.abs(ox)+Math.abs(oy)+Math.abs(tw)+Math.abs(th)>.08;
+  still=moving?0:still+1;
+  if(still<20)requestAnimationFrame(tick);else run=0};
+ const wake=()=>{if(!run){run=1;requestAnimationFrame(tick)}};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
+  if(!C.classList.contains('on')){x=px=e.clientX;y=py=e.clientY}
+  x=e.clientX;y=e.clientY;C.classList.add('on');
+  const t=e.target.closest&&e.target.closest('.tix,a,button,[role=button],label,summary');
+  const tix=!!t&&t.classList.contains('tix');
+  C.classList.toggle('lab',tix);C.classList.toggle('hov',!!t&&!tix);wake()},{passive:true});
+ document.addEventListener('pointerleave',()=>C.classList.remove('on','lab','hov'));
+ addEventListener('blur',()=>C.classList.remove('on'));
  addEventListener('pointerdown',()=>C.classList.add('dn'));
  addEventListener('pointerup',()=>C.classList.remove('dn'));
 })();</script>
