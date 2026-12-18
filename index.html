@@ -318,6 +318,50 @@ body .glv .layer.far.glv-edge{position:absolute;left:0;right:0;bottom:0;top:auto
 
 @media (prefers-reduced-motion:reduce){.stb b,.stb .arr i,.snd-btn[aria-pressed=true] i,#intro .go.snd,#intro .go.snd::after,#intro .iedge{animation:none!important}}
 ::selection{background:#f2c230;color:#1b1a18}
+/* ---- the record: tickets, stamps, stub, timeline ---- */
+.strip .stage{user-select:none;-webkit-user-select:none}
+.tix{padding-bottom:0}
+/* title-winning nights print on gold stock (the gold multiplies over the WebGL paper, so the fibres stay) */
+.tix.champ{background:var(--gold)}
+.tix.champ::after{content:"";position:absolute;inset:0;background:#ffd83c;mix-blend-mode:multiply;z-index:0;pointer-events:none}
+.tix.champ .r.gold{background:#1b1a18;color:#f2c230}
+.tix.champ .d{color:#5a4a1c}
+.tix.champ p{border-top-color:rgba(27,26,24,.35)}
+.tix.champ .open{color:#1b1a18}
+/* rubber stamp, slightly off-register, with ink speckle */
+.tix .stamp{position:absolute;right:14px;top:96px;z-index:2;width:74px;height:74px;border-radius:50%;border:2px solid currentColor;outline:1px solid currentColor;outline-offset:-6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#1d4fa8;opacity:.42;rotate:-14deg;mix-blend-mode:multiply;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeColorMatrix values=%220 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%22.9%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeColorMatrix values=%220 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6%22/%3E%3C/filter%3E%3Crect width=%22120%22 height=%22120%22 filter=%22url%28%23n%29%22/%3E%3C/svg%3E");mask-size:120px;pointer-events:none}
+.tix:nth-child(3n) .stamp{rotate:9deg;top:104px}
+.tix:nth-child(3n+1) .stamp{rotate:-6deg;right:22px}
+.tix .stamp i{font:800 7.5px Manrope,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-style:normal}
+.tix .stamp b{font:900 19px/1 'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.tix.champ .stamp{color:#1b1a18;opacity:.5}
+/* perforation: punched holes across the ticket, then the tear-off stub */
+.tix .perf{height:8px;margin:14px -22px 0;background:radial-gradient(circle at 5px 4px,#1b1a18 2.4px,transparent 2.9px) 0 0/11px 8px repeat-x}
+.tix .stub{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0 16px}
+.tix .stub .open{margin:0}
+.tix .no{font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b5f48;white-space:nowrap}
+.tix .no small{font-size:inherit;opacity:.7}
+.tix.champ .no{color:#5a4a1c}
+/* timeline */
+.tl{margin:7vh max(4vw,16px) 0;max-width:1100px}
+.tl-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9ae99}
+.tl-c b{font:italic 400 22px/0 Fraunces,Georgia,serif;letter-spacing:0;color:var(--ual)}
+.tl-ar{display:inline-block;color:#f2c230;transition:translate .4s}
+.tl-h:hover .tl-ar:first-child{translate:-3px 0}.tl-h:hover .tl-ar:last-child{translate:3px 0}
+@media (hover:none){.tl-dg{display:none}}
+.tl-line{position:relative;height:1px;background:rgba(239,228,207,.22)}
+.tl-fill{position:absolute;left:0;top:0;height:1px;width:0;background:var(--ual);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.tl-marks{position:absolute;inset:0}
+.tm{position:absolute;top:0;width:24px;height:40px;margin:-12px 0 0 -12px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.tm i{position:absolute;left:50%;top:12px;width:1px;height:9px;margin-left:-.5px;background:rgba(239,228,207,.5);transition:height .3s,background .3s,width .3s}
+.tm.champ i{background:#f2c230;width:3px;margin-left:-1.5px}
+.tm.on i{height:16px;top:5px;background:var(--ual)}
+.tm.champ.on i{background:#f2c230}
+.tm span{position:absolute;top:28px;left:50%;translate:-50% 0;font:800 10px Manrope,system-ui,sans-serif;letter-spacing:.14em;color:#8d8371;transition:color .3s}
+.tm.on span,.tm:hover span{color:#efe4cf}
+.tm:focus-visible{outline:1.5px solid currentColor;outline-offset:2px;border-radius:999px}
+@media(max-width:700px){.tm span{display:none}.tm:first-child span,.tm:last-child span{display:block}.tl{margin-top:5vh}}
+@media(max-height:760px){.tl{margin-top:4vh}}
 /* top bar: label caps + one Fraunces italic word, like the titles */
 .top .brand{display:inline-flex;align-items:baseline;gap:.5em;font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .top .brand em,.snd-l em{font:italic 400 21px/0 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;position:relative;top:.06em}
@@ -336,6 +380,16 @@ html.cur-css,html.cur-css *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http:
 html.cur-css :is(a,button,[role=button],label,summary,.tix),html.cur-css :is(a,button,[role=button],label,summary,.tix) *{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2230%22 height=%2230%22 viewBox=%220 0 30 30%22%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 transform=%22translate%282.6 2.6%29%22 fill=%22%23efe4cf%22/%3E%3Cpath d=%22M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z%22 fill=%22%23f2c230%22 stroke=%22%231b1a18%22 stroke-width=%221.3%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 4 3,pointer!important}
 /* otherwise a live paper arrow: pinned to the pointer, it tilts as its body trails, its gold edge lags behind, and over fight tickets a torn gold tag swings from it */
 html.cur-dom,html.cur-dom *{cursor:none!important}
+/* drag stamp: a vintage boxing rubber stamp that replaces the arrow over the record strip */
+#cur .stp{position:fixed;left:0;top:0;width:118px;margin:-22px 0 0 -59px;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 0 6px;border:2px solid #f2c230;outline:1px solid #f2c230;outline-offset:3px;border-radius:5px;color:#f2c230;background:rgba(27,26,24,.6);font:900 22px/1 'Big Shoulders Display',Impact,sans-serif;letter-spacing:.1em;text-transform:uppercase;scale:0;transition:scale .35s cubic-bezier(.3,1.5,.5,1)}
+#cur .stp i{font:800 14px Manrope,system-ui,sans-serif;font-style:normal;transition:translate .35s cubic-bezier(.3,1.5,.5,1)}
+#cur.drg .stp{scale:1}
+#cur.drg .ca{scale:0}
+html.dragging #cur .stp{scale:.9}
+html.dragging #cur .stp i:first-child{translate:-4px 0}
+html.dragging #cur .stp i:last-child{translate:4px 0}
+html.cur-css .strip .stage,html.cur-css .strip .stage *:not(.tix,.tix *,.tm,.tm *){cursor:grab!important}
+html.cur-css.dragging,html.cur-css.dragging *{cursor:grabbing!important}
 #cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .25s}
 #cur.on{opacity:1}
 #cur .ca{position:fixed;left:-4px;top:-3px;overflow:visible;transform-origin:4px 3px;transition:scale .35s cubic-bezier(.3,1.6,.5,1)}
@@ -536,6 +590,7 @@ section:has(.p2) .n1{top:34vh}
  <div class="stage">
   <h2>25 fights. <em class="s">0 losses.</em></h2>
   <div class="track" id="track"></div>
+  <div class="tl"><div class="tl-meta"><span class="tl-c">Nº <b id="tlNo">01</b> / <span id="tlTotal">12</span></span><span class="tl-h"><span class="tl-ar">←</span> <span class="tl-dg">Drag or </span>scroll <span class="tl-ar">→</span></span></div><div class="tl-line"><i class="tl-fill" id="tlFill"></i><div class="tl-marks" id="tlMarks"></div></div></div>
  </div>
 </section>
 
@@ -643,7 +698,12 @@ window.__inert=(on,...keep)=>{for(const el of document.body.children){if(/^(SCRI
 const fights=[["09.11.2013", "Felipe Romero", "TKO 5", "Kyiv", "Pro debut, at cruiserweight", 0, "fights/m01-romero-first-win", "A year after Olympic gold, Usyk turned professional with the Klitschko brothers' K2 Promotions and made his debut at home in Kyiv. Fighting at cruiserweight, he stopped Mexico's Felipe Romero in the fifth round at Kyiv's Palace of Sports. It was the first of what would become an unbeaten record.", "Round 5. The first of many.", 0.45], ["17.09.2016", "Krzysztof Głowacki", "UD 12", "Gdańsk", "First world title, WBO", 0, "fights/m02-glowacki-jab", "In only his tenth professional fight, Usyk travelled to the unbeaten Polish champion's home crowd. His footwork, hand speed and jab cut Głowacki's eye early, and he won a clear unanimous decision to become WBO cruiserweight champion.", "Round 9. The jab took over.", 0.5], ["21.07.2018", "Murat Gassiev", "UD 12", "Moscow", "Undisputed cruiserweight", 0, "fights/m03-gassiev-trophy", "The World Boxing Super Series final, in Moscow, against another unbeaten champion. Usyk controlled it from the start and won 120–108, 119–109 and 119–109, becoming the first cruiserweight to hold all four major belts at once. Gassiev called him the best opponent of his career.", "Moscow. The Ali Trophy.", 0.5], ["10.11.2018", "Tony Bellew", "TKO 8", "Manchester", "Farewell to cruiserweight", 0, "fights/m04-bellew-ropes", "His first defence as undisputed champion, against Liverpool's Tony Bellew in front of his fans at Manchester Arena. Usyk stopped him in the eighth round, and Bellew retired afterwards. It was Usyk's last fight at cruiserweight before he moved up to heavyweight.", "Round 8. Into the ropes.", 0.6], ["31.10.2020", "Derek Chisora", "UD 12", "London", "Heavyweight test passed", 0, "fights/m05-chisora-no-crowd", "Fought behind closed doors during the pandemic. Chisora's plan was to make it rough and keep the pressure on the smaller man. Usyk absorbed it, outboxed him over twelve rounds, and proved he belonged at heavyweight.", "No crowd. Twelve rounds.", 0.5], ["25.09.2021", "Anthony Joshua", "UD 12", "London", "WBA · IBF · WBO champion", 1, "fights/m06-joshua-bell", "In front of a huge crowd at Tottenham's stadium, the man critics called too small out-boxed the heavyweight champion on his home turf. Usyk won a unanimous decision and the WBA, IBF, WBO and IBO titles.", "Round 12. The bell saved him.", 0.35], ["20.08.2022", "Anthony Joshua", "SD 12", "Jeddah", "Won in wartime", 0, "fights/m07-joshua-flag", "Six months after Russia's full-scale invasion, which saw Usyk join a territorial defence unit in Kyiv, he met Joshua again in Saudi Arabia. He won a split decision, also took the vacant Ring Magazine title, and dedicated the victory to Ukraine.", "After the bell. One flag.", 0.5], ["26.08.2023", "Daniel Dubois", "KO 9", "Wrocław", "Defence in Poland", 0, "fights/m08-dubois-rain", "A stadium defence in Poland, scheduled close to Ukraine's Independence Day and filled with Ukrainian supporters. After a contested low blow in the fifth round, Usyk recovered and knocked Dubois out in the ninth.", "Round 9. Counted out in the rain.", 0.35], ["18.05.2024", "Tyson Fury", "SD 12", "Riyadh", "Undisputed heavyweight", 1, "fights/m09-fury-round-nine", "Two unbeaten champions with all four belts on the line. After a dramatic ninth round, Usyk won a split decision to become the first undisputed heavyweight champion of the four-belt era, and undisputed in a second weight class.", "Round 9. Fury on the ropes."], ["21.12.2024", "Tyson Fury", "UD 12", "Riyadh", "Rematch, 116–112 ×3", 0, "fights/m10-fury-knees", "The rematch removed any doubt. Usyk won a unanimous decision, 116–112 on all three scorecards, to remain unbeaten.", "The final bell. On his knees.", 0.45], ["19.07.2025", "Daniel Dubois", "KO 5", "London", "Undisputed again", 1, "fights/m11-dubois-left-hook", "At Wembley, Usyk knocked out Dubois in the fifth round to become undisputed heavyweight champion for the second time. Only Muhammad Ali had become a two-time undisputed heavyweight champion before him.", "Round 5. The left hook.", 0.3], ["23.05.2026", "Rico Verhoeven", "TKO 11", "Giza", "At the Pyramids", 0, "fights/m12-verhoeven-giza", "A WBC title defence against the kickboxing star at the Pyramids of Giza. Verhoeven pressed him with height and reach; Usyk stopped him in the eleventh, a finish that drew debate, and dedicated the win to Ukrainian soldiers. A month later he gave up his belts for one last dance.", "Round 11. The referee waves it off."]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.__fights=fights;
-document.getElementById('track').innerHTML=fights.map((f,i)=>`<article class="tix" tabindex="0" role="button" data-i="${i}" aria-label="${esc(f[1])}, ${esc(f[0])}: open the fight"><div class="d">${esc(f[0])} · ${esc(f[3])}</div><h3>${esc(f[1])}</h3><span class="r${f[5]?' gold':''}">${esc(f[2])}</span><p>${esc(f[4])}</p><span class="open">Open the fight →</span></article>`).join('');
+const nn=i=>String(i+1).padStart(2,'0');
+document.getElementById('track').innerHTML=fights.map((f,i)=>`<article class="tix${f[5]?' champ':''}" tabindex="0" role="button" data-i="${i}" aria-label="${esc(f[1])}, ${esc(f[0])}${f[5]?', title won':''}: open the fight"><div class="d">${esc(f[0])} · ${esc(f[3])}</div><h3>${esc(f[1])}</h3><span class="r${f[5]?' gold':''}">${esc(f[2])}</span><p>${esc(f[4])}</p><span class="stamp" aria-hidden="true"><i>${f[5]?'Title':'Admit'}</i><b>${f[5]?'won':'one'}</b><i>${esc(f[0].slice(-4))}</i></span><div class="perf" aria-hidden="true"></div><div class="stub"><span class="no">Nº ${nn(i)} <small>/ ${fights.length}</small></span><span class="open">Open the fight →</span></div></article>`).join('');
+/* timeline under the tickets: one mark per fight, placed by date */
+{const T0=Date.UTC(2013,0,1),T1=Date.UTC(2026,11,31),at=d=>{const [dd,mm,yy]=d.split('.').map(Number);return (Date.UTC(yy,mm-1,dd)-T0)/(T1-T0)*100};let last='';
+ document.getElementById('tlMarks').innerHTML=fights.map((f,i)=>{const y=f[0].slice(-4),lab=y!==last;last=y;return `<button type="button" class="tm${f[5]?' champ':''}" data-i="${i}" style="left:${at(f[0]).toFixed(2)}%" aria-label="Go to ${esc(f[1])}, ${esc(f[0])}"><i></i>${lab?`<span>${y}</span>`:''}</button>`}).join('');
+ document.getElementById('tlTotal').textContent=fights.length}
 
 
 /* split titles into words for the reveal */
@@ -725,7 +785,7 @@ function frame(){
   for(const s of secs){
     const r=s.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;
     const p=clamp(-r.top/(r.height-vh));
-    if(s.classList.contains('strip')){const max=track.scrollWidth-innerWidth+40;track.style.transform=`translate3d(${-ease(p*1.05)*Math.max(0,max)}px,0,0)`;continue}
+    if(s.classList.contains('strip')){const max=track.scrollWidth-innerWidth+40,tx=ease(p*1.05)*Math.max(0,max);track.style.transform=`translate3d(${-tx}px,0,0)`;window.__tl&&window.__tl(tx);continue}
     const far=s.querySelector('.far'),near=s.querySelector('.near');
     const hero=s.classList.contains('hero');
     s.querySelectorAll('.print').forEach((pr,j)=>{const q=ease((hero?.25+p*1.4:p*1.5-.05)-j*.12);pr.style.transform=`translate3d(0,${(1-q)*115-Math.max(0,p-.6)/.4*(hero?72:64)}%,0) rotate(${(1-q)*(j?-7:5)+(j?-3:-1.2)}deg)`;const im=pr.firstElementChild;im.style.transform=`scale(${1.14-q*.1-p*.04})`});
@@ -739,7 +799,7 @@ function frame(){
   }
   const doc=document.documentElement;bar.style.transform=`scaleX(${scrollY/(doc.scrollHeight-innerHeight)})`;
 }
-if(reduce){{const I=document.getElementById('intro');if(I)I.remove();}document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');try{v.pause()}catch(e){}});document.querySelectorAll('.w>span').forEach(w=>w.style.transform='none');document.querySelectorAll('.note').forEach(n=>{n.style.opacity=1;n.style.transform='none'});document.querySelectorAll('.layer,.print').forEach(l=>l.style.transform='none');addEventListener('scroll',()=>{const s=document.querySelector('.strip'),r=s.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));track.style.transform=`translateX(${-p*Math.max(0,track.scrollWidth-innerWidth+40)}px)`},{passive:true})}
+if(reduce){{const I=document.getElementById('intro');if(I)I.remove();}document.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');try{v.pause()}catch(e){}});document.querySelectorAll('.w>span').forEach(w=>w.style.transform='none');document.querySelectorAll('.note').forEach(n=>{n.style.opacity=1;n.style.transform='none'});document.querySelectorAll('.layer,.print').forEach(l=>l.style.transform='none');addEventListener('scroll',()=>{const s=document.querySelector('.strip'),r=s.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));const tx=p*Math.max(0,track.scrollWidth-innerWidth+40);track.style.transform=`translateX(${-tx}px)`;window.__tl&&window.__tl(tx)},{passive:true})}
 else{
   let lenis=null;try{if(window.Lenis)lenis=new Lenis({lerp:.085,smoothWheel:true})}catch(e){lenis=null}
   window.__lenis=lenis;
@@ -1138,13 +1198,39 @@ window.__FIN_N=76;
   requestAnimationFrame(tick)};
  requestAnimationFrame(tick)}}
 </script>
-<div id="cur" aria-hidden="true"><span class="tg"><i></i><b><em>Open</em>the fight →</b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
+<script>/* the record: timeline follows the strip, marks jump to a fight, and the strip can be dragged with the mouse (with a little momentum) */
+(()=>{const S=document.querySelector('.strip'),track=document.getElementById('track');if(!S||!track)return;
+ const tix=[...track.querySelectorAll('.tix')],marks=[...document.querySelectorAll('.tm')],no=document.getElementById('tlNo'),fill=document.getElementById('tlFill');
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,GS=!!(window.gsap&&window.ScrollTrigger)&&!RM;
+ const L=()=>window.__lenis;let tx=0,cur=-1;
+ const maxT=()=>Math.max(1,track.scrollWidth-innerWidth+40);
+ /* inverse of the scroll -> track mapping in frame(): tx = ease(p*1.05)*max, ease = 1-(1-t)^3 (linear with reduced motion) */
+ const yFor=t=>{const e=Math.max(0,Math.min(1,t/maxT()));const p=GS?(1-Math.cbrt(1-e))/1.05:e;const top=S.getBoundingClientRect().top+scrollY;return top+Math.max(0,Math.min(1,p))*(S.offsetHeight-innerHeight)};
+ const go=(t,o)=>{const y=yFor(t);L()?L().scrollTo(y,o||{duration:1.1}):scrollTo({top:y,behavior:o&&o.immediate?'auto':'smooth'})};
+ const centerOf=i=>{const el=tix[i];return el.offsetLeft+el.offsetWidth/2-innerWidth/2};
+ window.__tl=t=>{tx=t;const c=t+innerWidth/2;let best=0,bd=1e9;tix.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(d<bd){bd=d;best=i}});
+  if(best!==cur){cur=best;no.textContent=String(best+1).padStart(2,'0');marks.forEach((m,i)=>m.classList.toggle('on',i===best));fill.style.width=marks[best].style.left}};
+ marks.forEach((m,i)=>m.addEventListener('click',()=>go(centerOf(i))));
+ /* mouse drag */
+ let down=null,moved=false,v=0,lx=0,lt=0,t0=0;
+ S.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.tm,button,a'))return;down={x:e.clientX,t:tx};moved=false;v=0;lx=e.clientX;lt=performance.now()});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;
+  if(!moved&&Math.abs(dx)>6){moved=true;document.documentElement.classList.add('dragging')}
+  if(!moved)return;const now=performance.now(),dt=Math.max(1,now-lt);v=v*.6+((e.clientX-lx)/dt)*.4;lx=e.clientX;lt=now;
+  go(down.t-dx*1.15,{immediate:true})});
+ addEventListener('pointerup',()=>{if(!down)return;if(moved){go(tx-(RM?0:v*260),{duration:.9});setTimeout(()=>{document.documentElement.classList.remove('dragging');moved=false},0)}down=null});
+ /* a drag must not open the ticket it ended on */
+ track.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();e.preventDefault();moved=false}},true);
+ addEventListener('resize',()=>{cur=-1;window.__tl(tx)});
+ requestAnimationFrame(()=>window.__tl(tx));
+})();</script>
+<div id="cur" aria-hidden="true"><span class="stp"><i>←</i><b>Drag</b><i>→</i></span><span class="tg"><i></i><b><em>Open</em>the fight →</b></span><svg class="ca" width="30" height="30" viewBox="0 0 30 30"><path class="sh" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/><path class="fg" d="M4 3 L24 15.5 L14.2 16.8 L9.6 26 Z"/></svg></div>
 <script>/* custom cursor: a live cut-paper arrow. It sits exactly on the pointer; only its tilt, its gold edge and the ticket tag carry the motion (spring physics). Reduced motion keeps a static CSS arrow. */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const H=document.documentElement;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){H.classList.add('cur-css');return}
  H.classList.add('cur-dom');
- const C=document.getElementById('cur'),ca=C.querySelector('.ca'),sh=ca.querySelector('.sh'),tg=C.querySelector('.tg');
+ const C=document.getElementById('cur'),ca=C.querySelector('.ca'),sh=ca.querySelector('.sh'),tg=C.querySelector('.tg'),stp=C.querySelector('.stp');
  const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
  let x=-99,y=-99,px=0,py=0,svx=0,svy=0,pvx=0,a=0,av=0,ox=0,oy=0,ovx=0,ovy=0,th=0,tw=0,run=0,still=0;
  const tick=()=>{
@@ -1160,7 +1246,7 @@ window.__FIN_N=76;
   tw+=-th*.05-acc*.9;tw*=.9;th+=tw;th=clamp(th,40);
   ca.style.translate=`${x}px ${y}px`;ca.style.rotate=a.toFixed(2)+'deg';
   sh.setAttribute('transform',`translate(${(2.6+ox).toFixed(2)} ${(2.6+oy).toFixed(2)})`);
-  tg.style.translate=`${x+10}px ${y+22}px`;tg.style.rotate=th.toFixed(2)+'deg';
+  tg.style.translate=`${x+10}px ${y+22}px`;tg.style.rotate=th.toFixed(2)+'deg';stp.style.translate=`${x}px ${y}px`;stp.style.rotate=(-7+a*.8).toFixed(2)+'deg';
   const moving=Math.abs(vx)+Math.abs(vy)+Math.abs(av)+Math.abs(a)+Math.abs(ox)+Math.abs(oy)+Math.abs(tw)+Math.abs(th)>.08;
   still=moving?0:still+1;
   if(still<20)requestAnimationFrame(tick);else run=0};
@@ -1169,8 +1255,9 @@ window.__FIN_N=76;
   if(!C.classList.contains('on')){x=px=e.clientX;y=py=e.clientY}
   x=e.clientX;y=e.clientY;C.classList.add('on');
   const t=e.target.closest&&e.target.closest('.tix,a,button,[role=button],label,summary');
-  const tix=!!t&&t.classList.contains('tix');
-  C.classList.toggle('lab',tix);C.classList.toggle('hov',!!t&&!tix);wake()},{passive:true});
+  const drag=H.classList.contains('dragging'),tix=!drag&&!!t&&t.classList.contains('tix');
+  const strip=!tix&&(drag||(!t&&!!e.target.closest('.strip .stage')));
+  C.classList.toggle('lab',tix);C.classList.toggle('drg',strip);C.classList.toggle('hov',!!t&&!tix&&!strip);wake()},{passive:true});
  document.addEventListener('pointerleave',()=>C.classList.remove('on','lab','hov'));
  addEventListener('blur',()=>C.classList.remove('on'));
  addEventListener('pointerdown',()=>C.classList.add('dn'));
